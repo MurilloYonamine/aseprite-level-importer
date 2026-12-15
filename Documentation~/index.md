@@ -71,7 +71,9 @@ that collide with generated tileset sprites.
 
 ## Edit Mode tests
 
-Install Unity Test Framework 1.6.0. For a non-embedded package, add
+The test assembly is compiled only when tests are enabled and Unity Test Framework
+is available. Unity Collections 2.6.8 already depends on the framework. The suite
+was developed with Test Framework 1.6.0. For a non-embedded package, add
 `"testables": ["com.murilloyonamine.aseprite-level-importer"]` at the top level
 of `Packages/manifest.json`, merging with any existing entries. Open
 **Window > General > Test Runner > EditMode** and run `LevelImporterTests`.

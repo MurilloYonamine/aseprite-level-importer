@@ -3,5 +3,13 @@
   "references": ["AsepriteLevelImporter.Editor"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS", "ASEPRITE_LEVEL_IMPORTER_HAS_TEST_FRAMEWORK"],
+  "versionDefines": [
+    {
+      "name": "com.unity.test-framework",
+      "expression": "1.0.0",
+      "define": "ASEPRITE_LEVEL_IMPORTER_HAS_TEST_FRAMEWORK"
+    }
+  ],
   "autoReferenced": false
 }
