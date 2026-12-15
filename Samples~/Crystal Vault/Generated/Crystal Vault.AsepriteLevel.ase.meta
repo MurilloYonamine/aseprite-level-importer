@@ -1,0 +1,2574 @@
+fileFormatVersion: 2
+guid: 696fa7efcf1b20242826d2c14127d53f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: AsepriteLevel.v1:{"sourceGuid":"bb78144986b44abb9f50b9481ff4a7f0","layoutVersion":2,"automatic":false,"ppu":16,"presetGuid":"","categories":["Grounds","Wall","Props","Interactables"],"sorting":["Default","Default","Default","Default"],"materials":["","","",""],"sharedObjectOrder":false,"excludeHidden":false,"nativeHierarchy":true,"overrides":[],"pivots":[]}
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 16
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 2
+    importHiddenLayers: 1
+    layerImportMode: 1
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
+  asepriteImporterSettings:
+    fileImportMode: 2
+    importHiddenLayers: 1
+    layerImportMode: 1
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  textureAssetName: 
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData: []
+  spriteSheetImportData: []
+  tileSetImportData:
+  - name: Vault gate
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 16
+      height: 16
+    spriteID: dcc7ed256059f614984159ff7aad5104
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  - name: Offering
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 28
+      width: 16
+      height: 16
+    spriteID: 8d27b6529cfb46048868daa554ea6c6a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 28}
+  - name: West cache
+    originalName: 
+    pivot: {x: 11.5, y: 8.571428}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 4
+      width: 16
+      height: 14
+    spriteID: d62a98e2130610c419ccb941e7582eab
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 4}
+  - name: East cache
+    originalName: 
+    pivot: {x: 11.5, y: 8.571428}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 26
+      width: 16
+      height: 14
+    spriteID: d10a38d4efed50a4a849165d9e3fedd1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 26}
+  - name: Cask A
+    originalName: 
+    pivot: {x: 13.142858, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 48
+      width: 14
+      height: 16
+    spriteID: c1e91b1e4f34c74419146ff88577bd72
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 48}
+  - name: Cask B
+    originalName: 
+    pivot: {x: 13.142858, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 72
+      width: 14
+      height: 16
+    spriteID: d0971796abad5084d90a4ba0bc3d868d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 72}
+  - name: Crate
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 52
+      width: 16
+      height: 16
+    spriteID: 2d5d4f8078edc574883801c528ead418
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 52}
+  - name: Cart
+    originalName: 
+    pivot: {x: 11.5, y: 8.571428}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 96
+      width: 16
+      height: 14
+    spriteID: 5aafefa377d085c42a08e1601cac664e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 96}
+  - name: Ore
+    originalName: 
+    pivot: {x: 14.153846, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 142
+      width: 13
+      height: 16
+    spriteID: 91e7ade940f1f3d41aa62c414b6b4902
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 142}
+  - name: Bench
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 76
+      width: 16
+      height: 16
+    spriteID: 194d32d29011a16449e7bf255f27a52a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 76}
+  - name: Seat
+    originalName: 
+    pivot: {x: 18.4, y: 13.333333}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 88
+      width: 10
+      height: 9
+    spriteID: f0d7e1d10b93db4499caa55da01dee9f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 148, y: 88}
+  - name: Elixir
+    originalName: 
+    pivot: {x: 18.4, y: 9.230769}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 4
+      width: 10
+      height: 13
+    spriteID: 4c5f7d77a10db234594ecb1d90a9cfdb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 148, y: 4}
+  - name: Herbs
+    originalName: 
+    pivot: {x: 18.4, y: 9.230769}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 25
+      width: 10
+      height: 13
+    spriteID: 182ed56efaa70c9499e021a9691af65e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 148, y: 25}
+  - name: Barrel
+    originalName: 
+    pivot: {x: 13.142858, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 118
+      width: 14
+      height: 16
+    spriteID: 83f95af0e2604f5498472d478b134cfa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 118}
+  - name: Blue gem
+    originalName: 
+    pivot: {x: 23, y: 9.230769}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 46
+      width: 8
+      height: 13
+    spriteID: 093e3a91f55152746b1ab956795b7439
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 148, y: 46}
+  - name: Green gem
+    originalName: 
+    pivot: {x: 23, y: 9.230769}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 67
+      width: 8
+      height: 13
+    spriteID: 1fc30923bd716aa4297479e29de86c14
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 148, y: 67}
+  - name: Keeper
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 100
+      width: 16
+      height: 16
+    spriteID: 380f6c195886de74ab1ac2ae26a5c4f5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 100}
+  - name: Slime A
+    originalName: 
+    pivot: {x: 13.142858, y: 10}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 190
+      width: 14
+      height: 12
+    spriteID: 2c46a850ce4f99544bb22be423f092be
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 190}
+  - name: Slime B
+    originalName: 
+    pivot: {x: 13.142858, y: 10}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 210
+      width: 14
+      height: 12
+    spriteID: d89c6a2177ebeb44590c8a7b50ca4dc5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 124, y: 210}
+  - name: Bat
+    originalName: 
+    pivot: {x: 11.5, y: 10}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 239
+      width: 16
+      height: 12
+    spriteID: 10cc506f3c1c03f409cc2de50884f0ac
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 239}
+  - name: Wisp
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 124
+      width: 16
+      height: 16
+    spriteID: 5fda408ce704f194db70a4265b3190a3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 124}
+  - name: Wisp twin
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 148
+      width: 16
+      height: 16
+    spriteID: 75988a989761305409d8eeec30e19a20
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 148}
+  - name: Explorer
+    originalName: 
+    pivot: {x: 11.5, y: 8}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 100
+      width: 16
+      height: 15
+    spriteID: 41d254116b9d405448b45b46bdf96113
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 100}
+  - name: Vault_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 196
+      width: 16
+      height: 16
+    spriteID: af701463835d60c419caf8db15ef41e1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 196}
+  - name: Vault_2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 220
+      width: 16
+      height: 16
+    spriteID: 8e9966ca252bb6b4e930bbb90125a163
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 220}
+  - name: Vault_3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 2af7096e5d0c33d4aae324cb452a6765
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 4}
+  - name: Vault_4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 28
+      width: 16
+      height: 16
+    spriteID: ce57a5ef2c338414d87e0b795e2b3cad
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 28}
+  - name: Vault_5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 52
+      width: 16
+      height: 16
+    spriteID: 65cec597104d231408e9729fc3512df9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 52}
+  - name: Vault_6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 76
+      width: 16
+      height: 16
+    spriteID: b1dc5969c0332964d873909a4243e630
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 76}
+  - name: Vault_7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 100
+      width: 16
+      height: 16
+    spriteID: 7717d15c780a2be49a0ea7f8bfba04f8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 100}
+  - name: Vault_8
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 124
+      width: 16
+      height: 16
+    spriteID: 5f956d9389e6f9e4aa048241ce1c1813
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 124}
+  - name: Vault_9
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 148
+      width: 16
+      height: 16
+    spriteID: fd9189d5af1543c40ac6d29641bdf37e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 148}
+  - name: Vault_10
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 172
+      width: 16
+      height: 16
+    spriteID: ae8b7b07ca8af484aa758bc0f8f2f4d2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 172}
+  - name: Vault_11
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 196
+      width: 16
+      height: 16
+    spriteID: 9236f780f81d3584b81b043fe8a98676
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 196}
+  - name: Vault_12
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 220
+      width: 16
+      height: 16
+    spriteID: e7fbdf49105d78e48bbd210d9024d576
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 220}
+  - name: Vault_13
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 4
+      width: 16
+      height: 16
+    spriteID: ac8271a97c4351f478189433cc298331
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 4}
+  - name: Vault_14
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 28
+      width: 16
+      height: 16
+    spriteID: 6e5e3e3d9a7fbe24b86b60edeacdfe23
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 28}
+  - name: Vault_15
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 52
+      width: 16
+      height: 16
+    spriteID: 29d7493ff9826324ab733e1bce65fd17
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 52}
+  - name: Vault_16
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 76
+      width: 16
+      height: 16
+    spriteID: a45268fb177807849aa576926a8b17e4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 76}
+  - name: Vault_17
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 100
+      width: 16
+      height: 16
+    spriteID: 59dd57600f5f56745b926062b049a428
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 100}
+  - name: Vault_18
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 124
+      width: 16
+      height: 16
+    spriteID: eb11acdc805e01842abf9eec47578f66
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 124}
+  - name: Vault_19
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 148
+      width: 16
+      height: 16
+    spriteID: 1ce61406c1d581d44b5b2ca980a044dd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 148}
+  - name: Vault_20
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 172
+      width: 16
+      height: 16
+    spriteID: 04704b78649d9734490cb04df8f61c92
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 172}
+  - name: Vault_21
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 196
+      width: 16
+      height: 16
+    spriteID: 40435a4a441ce6746bd5b3305fab4c36
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 196}
+  - name: Vault_22
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 220
+      width: 16
+      height: 16
+    spriteID: c54c47c4faa45fa4d906cb110a77a18a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 220}
+  - name: Vault_23
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 4
+      width: 16
+      height: 16
+    spriteID: a27817225cb981542b8e22ecb43c9ffe
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 4}
+  - name: Vault_24
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 28
+      width: 16
+      height: 16
+    spriteID: a8003367aab73e149a4fb9b7ace524d0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 28}
+  - name: Vault_25
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 52
+      width: 16
+      height: 16
+    spriteID: 2ff0ce606de8c3448814a879d8c47095
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 52}
+  - name: Vault_26
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 76
+      width: 16
+      height: 16
+    spriteID: 9b21362fffd429940b3c96e3037c9f70
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 76}
+  - name: Vault_27
+    originalName: 
+    pivot: {x: 0.4666667, y: 0.53333336}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 193
+      width: 15
+      height: 15
+    spriteID: c4689df86f0cdd14d932023604b95300
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 99, y: 193}
+  - name: Vault_28
+    originalName: 
+    pivot: {x: 0.5, y: 0.53333336}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 123
+      width: 16
+      height: 15
+    spriteID: bb02d0607a3014047878435141ec6b3b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 123}
+  - name: Vault_29
+    originalName: 
+    pivot: {x: 0.53333336, y: 0.53333336}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 216
+      width: 15
+      height: 15
+    spriteID: a1aca2e0b2848114c8a067cc7d3a274e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 216}
+  - name: Vault_30
+    originalName: 
+    pivot: {x: 0.53333336, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 146
+      width: 15
+      height: 16
+    spriteID: e0d260d0e2c640d4799d15d12bc82662
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 146}
+  - name: Vault_31
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 100
+      width: 16
+      height: 16
+    spriteID: de1ed04995ffb934ea9d1f7ff64aed98
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 100}
+  - name: Vault_32
+    originalName: 
+    pivot: {x: 0.5, y: 0.4666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 170
+      width: 16
+      height: 15
+    spriteID: 6604e9e478448d54d885d88c84153de5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 169}
+  - name: Vault_33
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 124
+      width: 16
+      height: 16
+    spriteID: 6d84785fbe35d8140a9d7b620fccd724
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 124}
+  - name: Vault_34
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 148
+      width: 16
+      height: 16
+    spriteID: 3b70b82ec197ee140b91ab70ccf8f5c9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 148}
+  - name: Vault_35
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 172
+      width: 16
+      height: 16
+    spriteID: c1f5ec443dd5b66488a0680ddca75fa0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 172}
+  - name: Vault_36
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 196
+      width: 16
+      height: 16
+    spriteID: f30918be0c2bb474c9ce1de56e1f020b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 196}
+  - name: Vault_37
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 220
+      width: 16
+      height: 16
+    spriteID: 65116170fcc54d2449884dbab2cfb015
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 220}
+  - name: Vault_38
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 4ade8b0df1fe2844ab76b15cdbfaac3d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 4}
+  - name: Vault_39
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 28
+      width: 16
+      height: 16
+    spriteID: 9e5de4cd9ea6cd843b7e9bef6f0e48ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 28}
+  - name: Vault_40
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 52
+      width: 16
+      height: 16
+    spriteID: 2bedc96e4fb1ac74a8ffc795167f07dd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 52}
+  - name: Secret
+    originalName: 
+    pivot: {x: 11.5, y: 7.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 172
+      width: 16
+      height: 16
+    spriteID: 5bfa4549000aeab47bfc71088146e025
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 172}
+  - name: Vault_41
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 76
+      width: 16
+      height: 16
+    spriteID: aaf889a863349804287dcf04d47248b6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 76}
+  - name: Vault_42
+    originalName: 
+    pivot: {x: 0.5, y: 0.6666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 230
+      width: 12
+      height: 12
+    spriteID: 65d2ecbf509908e49a83fadf231e323b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 122, y: 230}
+  - name: Vault_43
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 124
+      y: 166
+      width: 12
+      height: 16
+    spriteID: 055ef68439b867b48bd0fa208786d066
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 122, y: 166}
+  - name: Vault_44
+    originalName: 
+    pivot: {x: 0.5, y: -1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 244
+      width: 12
+      height: 4
+    spriteID: 715e9b70708a1f74cbf88c7da52f12b6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 2, y: 232}
+  asepriteLayers:
+  - layerIndex: 0
+    uuid:
+      value0: 2778536610
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Citadel
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 1
+    uuid:
+      value0: 1698622271
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Earth
+    layerFlags: 3
+    layerType: 2
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells:
+    - layerIndex: 1
+      frameIndex: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 23
+        height: 15
+      tileIndices: 0100000001000000010000000100000001000000010000000100000006000000010000000b000000010000000100000001000000010000000100000001000000060000000b000000010000000600000001000000060000000100000001000000010000000b0000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000b0000000100000001000000010000000600000001000000010000000100000006000000010000000b00000001000000140000000100000001000000010000000100000001000000010000000100000014000000010000000100000001000000010000000100000001000000010000000100000001000000010000000b00000001000000060000000100000014000000180000001800000018000000180000001800000018000000180000001400000001000000010000000b00000001000000010000000100000001000000010000000100000018000000180000001800000018000000180000001800000016000000160000001600000015000000160000001700000016000000180000001800000018000000180000001800000018000000060000000100000001000000010000001900000016000000160000001600000016000000150000001500000016000000160000001700000016000000160000001600000016000000160000001600000016000000160000001600000001000000010000000600000001000000190000001600000016000000150000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000000100000001000000060000000100000019000000160000001600000016000000160000001700000016000000160000001600000016000000150000001600000016000000160000001700000016000000160000001600000016000000010000000100000001000000010000001900000016000000160000001500000016000000160000001600000016000000160000001600000016000000170000001600000016000000160000001600000016000000160000001600000006000000010000000100000001000000190000001600000016000000160000001500000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000000100000001000000010000000100000019000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000010000000100000001000000060000001900000016000000150000001600000016000000160000001600000016000000160000001600000016000000160000001500000016000000160000001600000016000000170000001600000001000000010000000100000001000000190000001600000016000000170000001600000016000000170000001700000016000000170000001600000015000000160000001500000016000000150000001600000016000000160000000100000001000000010000000100000019000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000016000000160000001600000017000000160000001600000016000000010000000b00000001000000010000000100000006000000010000000100000001000000010000000100000006000000160000001600000016000000010000000b0000000b00000001000000010000000600000001000000010000000100000001000000
+    tileSetIndex: 0
+    parentIndex: 0
+  - layerIndex: 2
+    uuid:
+      value0: 2793840090
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Masonry
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 0
+  - layerIndex: 3
+    uuid:
+      value0: 949423469
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Ramparts
+    layerFlags: 3
+    layerType: 2
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells:
+    - layerIndex: 3
+      frameIndex: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 23
+        height: 15
+      tileIndices: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000260000000300000003000000030000000300000003000000030000000300000028000000000000000000000000000000000000000000000000000000000000000000000002000000030000000300000003000000030000000300000027000000140000000a0000001400000014000000140000000a00000014000000290000000300000003000000030000000300000003000000040000000000000000000000070000000f000000140000000e0000000e0000000f0000000900000000000000000000000000000000000000000000000000000000000000090000000f0000000e0000000e000000140000000f000000080000000000000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000700000000000000000000000000000000000000000000002a000000000000000000000000000000000000000000000000000000000000002a00000000000000000000000000000000000000000000000800000000000000000000000700000000000000000000000000000000000000000000002b000000000000000000000000000000000000000000000000000000000000002b00000000000000000000000000000000000000000000000800000000000000000000000700000000000000000000000000000000000000000000002c000000000000000000000000000000000000000000000000000000000000002c000000000000000000000000000000000000000000000008000000000000000000000007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000700000000000000000000000000000000000000000000002a000000000000000000000000000000000000000000000000000000000000002a00000000000000000000000000000000000000000000000800000000000000000000000700000000000000000000000000000000000000000000002b000000000000000000000000000000000000000000000000000000000000002b00000000000000000000000000000000000000000000000800000000000000000000000700000000000000000000000000000000000000000000002c000000000000000000000000000000000000000000000000000000000000002c0000000000000000000000000000000000000000000000080000000000000000000000210000002200000022000000220000002200000022000000220000002200000022000000230000000000000024000000220000002200000022000000220000002200000022000000220000002200000025000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    tileSetIndex: 0
+    parentIndex: 2
+  - layerIndex: 4
+    uuid:
+      value0: 990383603
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Fittings
+    layerFlags: 3
+    layerType: 2
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells:
+    - layerIndex: 4
+      frameIndex: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 23
+        height: 15
+      tileIndices: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001b0000001c0000001c0000001d0000000000000000000000000000000000000000000000000000000000000000000000000000001b0000001c0000001c0000001d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000001a0000001a0000001e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    tileSetIndex: 0
+    parentIndex: 2
+  - layerIndex: 5
+    uuid:
+      value0: 3818972989
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Vault gate
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Vault gate
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 176
+        y: 192
+        width: 16
+        height: 16
+      spriteId: dcc7ed256059f614984159ff7aad5104
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 6
+    uuid:
+      value0: 2077200068
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Treasures
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 7
+    uuid:
+      value0: 1897475783
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Offering
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Offering
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 176
+        y: 167
+        width: 16
+        height: 16
+      spriteId: 8d27b6529cfb46048868daa554ea6c6a
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 8
+    uuid:
+      value0: 2279901724
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: West cache
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: West cache
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 48
+        y: 154
+        width: 16
+        height: 14
+      spriteId: d62a98e2130610c419ccb941e7582eab
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 9
+    uuid:
+      value0: 1670505750
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: East cache
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: East cache
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 304
+        y: 154
+        width: 16
+        height: 14
+      spriteId: d10a38d4efed50a4a849165d9e3fedd1
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 10
+    uuid:
+      value0: 4284309440
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Cask A
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Cask A
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 39
+        y: 128
+        width: 14
+        height: 16
+      spriteId: c1e91b1e4f34c74419146ff88577bd72
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 11
+    uuid:
+      value0: 2718225499
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Cask B
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Cask B
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 55
+        y: 122
+        width: 14
+        height: 16
+      spriteId: d0971796abad5084d90a4ba0bc3d868d
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 12
+    uuid:
+      value0: 99663180
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Crate
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Crate
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 71
+        y: 128
+        width: 16
+        height: 16
+      spriteId: 2d5d4f8078edc574883801c528ead418
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 13
+    uuid:
+      value0: 1889823875
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Cart
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Cart
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 64
+        y: 58
+        width: 16
+        height: 14
+      spriteId: 5aafefa377d085c42a08e1601cac664e
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 14
+    uuid:
+      value0: 1223870131
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Ore
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Ore
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 85
+        y: 71
+        width: 13
+        height: 16
+      spriteId: 91e7ade940f1f3d41aa62c414b6b4902
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 15
+    uuid:
+      value0: 39055309
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Bench
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Bench
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 272
+        y: 128
+        width: 16
+        height: 16
+      spriteId: 194d32d29011a16449e7bf255f27a52a
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 16
+    uuid:
+      value0: 2810704748
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Seat
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Seat
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 291
+        y: 130
+        width: 10
+        height: 9
+      spriteId: f0d7e1d10b93db4499caa55da01dee9f
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 17
+    uuid:
+      value0: 794104654
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Elixir
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Elixir
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 275
+        y: 139
+        width: 10
+        height: 13
+      spriteId: 4c5f7d77a10db234594ecb1d90a9cfdb
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 18
+    uuid:
+      value0: 2767954037
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Herbs
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Herbs
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 291
+        y: 145
+        width: 10
+        height: 13
+      spriteId: 182ed56efaa70c9499e021a9691af65e
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 19
+    uuid:
+      value0: 2852999041
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Barrel
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Barrel
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 305
+        y: 124
+        width: 14
+        height: 16
+      spriteId: 83f95af0e2604f5498472d478b134cfa
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 20
+    uuid:
+      value0: 2319459014
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Blue gem
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Blue gem
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 164
+        y: 161
+        width: 8
+        height: 13
+      spriteId: 093e3a91f55152746b1ab956795b7439
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 21
+    uuid:
+      value0: 704419559
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Green gem
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Green gem
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 196
+        y: 161
+        width: 8
+        height: 13
+      spriteId: 1fc30923bd716aa4297479e29de86c14
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 6
+  - layerIndex: 22
+    uuid:
+      value0: 3568146773
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Residents
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 23
+    uuid:
+      value0: 240574150
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Keeper
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Keeper
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 176
+        y: 119
+        width: 16
+        height: 16
+      spriteId: 380f6c195886de74ab1ac2ae26a5c4f5
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 24
+    uuid:
+      value0: 3158814449
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Slime A
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Slime A
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 138
+        y: 108
+        width: 14
+        height: 12
+      spriteId: 2c46a850ce4f99544bb22be423f092be
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 25
+    uuid:
+      value0: 3158814446
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Slime B
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Slime B
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 217
+        y: 110
+        width: 14
+        height: 12
+      spriteId: d89c6a2177ebeb44590c8a7b50ca4dc5
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 26
+    uuid:
+      value0: 3001310073
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Bat
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Bat
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 88
+        y: 153
+        width: 16
+        height: 12
+      spriteId: 10cc506f3c1c03f409cc2de50884f0ac
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 27
+    uuid:
+      value0: 2685617887
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Wisp
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Wisp
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 262
+        y: 64
+        width: 16
+        height: 16
+      spriteId: 5fda408ce704f194db70a4265b3190a3
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 28
+    uuid:
+      value0: 1320333727
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Wisp twin
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Wisp twin
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 288
+        y: 48
+        width: 16
+        height: 16
+      spriteId: 75988a989761305409d8eeec30e19a20
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 29
+    uuid:
+      value0: 1213114993
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Explorer
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Explorer
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 176
+        y: 45
+        width: 16
+        height: 15
+      spriteId: 41d254116b9d405448b45b46bdf96113
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  - layerIndex: 30
+    uuid:
+      value0: 3655058252
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Secret
+    layerFlags: 2
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Secret
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 176
+        y: 80
+        width: 16
+        height: 16
+      spriteId: 5bfa4549000aeab47bfc71088146e025
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: 22
+  tileSets:
+  - id: 0
+    name: Vault
+    tileSize:
+      x: 16
+      y: 16
+    tiles:
+    - tileId: 1
+      size:
+        x: 16
+        y: 16
+      name: Vault_1
+      spriteId: af701463835d60c419caf8db15ef41e1
+    - tileId: 2
+      size:
+        x: 16
+        y: 16
+      name: Vault_2
+      spriteId: 8e9966ca252bb6b4e930bbb90125a163
+    - tileId: 3
+      size:
+        x: 16
+        y: 16
+      name: Vault_3
+      spriteId: 2af7096e5d0c33d4aae324cb452a6765
+    - tileId: 4
+      size:
+        x: 16
+        y: 16
+      name: Vault_4
+      spriteId: ce57a5ef2c338414d87e0b795e2b3cad
+    - tileId: 5
+      size:
+        x: 16
+        y: 16
+      name: Vault_5
+      spriteId: 65cec597104d231408e9729fc3512df9
+    - tileId: 6
+      size:
+        x: 16
+        y: 16
+      name: Vault_6
+      spriteId: b1dc5969c0332964d873909a4243e630
+    - tileId: 7
+      size:
+        x: 16
+        y: 16
+      name: Vault_7
+      spriteId: 7717d15c780a2be49a0ea7f8bfba04f8
+    - tileId: 8
+      size:
+        x: 16
+        y: 16
+      name: Vault_8
+      spriteId: 5f956d9389e6f9e4aa048241ce1c1813
+    - tileId: 9
+      size:
+        x: 16
+        y: 16
+      name: Vault_9
+      spriteId: fd9189d5af1543c40ac6d29641bdf37e
+    - tileId: 10
+      size:
+        x: 16
+        y: 16
+      name: Vault_10
+      spriteId: ae8b7b07ca8af484aa758bc0f8f2f4d2
+    - tileId: 11
+      size:
+        x: 16
+        y: 16
+      name: Vault_11
+      spriteId: 9236f780f81d3584b81b043fe8a98676
+    - tileId: 12
+      size:
+        x: 16
+        y: 16
+      name: Vault_12
+      spriteId: e7fbdf49105d78e48bbd210d9024d576
+    - tileId: 13
+      size:
+        x: 16
+        y: 16
+      name: Vault_13
+      spriteId: ac8271a97c4351f478189433cc298331
+    - tileId: 14
+      size:
+        x: 16
+        y: 16
+      name: Vault_14
+      spriteId: 6e5e3e3d9a7fbe24b86b60edeacdfe23
+    - tileId: 15
+      size:
+        x: 16
+        y: 16
+      name: Vault_15
+      spriteId: 29d7493ff9826324ab733e1bce65fd17
+    - tileId: 16
+      size:
+        x: 16
+        y: 16
+      name: Vault_16
+      spriteId: a45268fb177807849aa576926a8b17e4
+    - tileId: 17
+      size:
+        x: 16
+        y: 16
+      name: Vault_17
+      spriteId: 59dd57600f5f56745b926062b049a428
+    - tileId: 18
+      size:
+        x: 16
+        y: 16
+      name: Vault_18
+      spriteId: eb11acdc805e01842abf9eec47578f66
+    - tileId: 19
+      size:
+        x: 16
+        y: 16
+      name: Vault_19
+      spriteId: 1ce61406c1d581d44b5b2ca980a044dd
+    - tileId: 20
+      size:
+        x: 16
+        y: 16
+      name: Vault_20
+      spriteId: 04704b78649d9734490cb04df8f61c92
+    - tileId: 21
+      size:
+        x: 16
+        y: 16
+      name: Vault_21
+      spriteId: 40435a4a441ce6746bd5b3305fab4c36
+    - tileId: 22
+      size:
+        x: 16
+        y: 16
+      name: Vault_22
+      spriteId: c54c47c4faa45fa4d906cb110a77a18a
+    - tileId: 23
+      size:
+        x: 16
+        y: 16
+      name: Vault_23
+      spriteId: a27817225cb981542b8e22ecb43c9ffe
+    - tileId: 24
+      size:
+        x: 16
+        y: 16
+      name: Vault_24
+      spriteId: a8003367aab73e149a4fb9b7ace524d0
+    - tileId: 25
+      size:
+        x: 16
+        y: 16
+      name: Vault_25
+      spriteId: 2ff0ce606de8c3448814a879d8c47095
+    - tileId: 26
+      size:
+        x: 16
+        y: 16
+      name: Vault_26
+      spriteId: 9b21362fffd429940b3c96e3037c9f70
+    - tileId: 27
+      size:
+        x: 16
+        y: 16
+      name: Vault_27
+      spriteId: c4689df86f0cdd14d932023604b95300
+    - tileId: 28
+      size:
+        x: 16
+        y: 16
+      name: Vault_28
+      spriteId: bb02d0607a3014047878435141ec6b3b
+    - tileId: 29
+      size:
+        x: 16
+        y: 16
+      name: Vault_29
+      spriteId: a1aca2e0b2848114c8a067cc7d3a274e
+    - tileId: 30
+      size:
+        x: 16
+        y: 16
+      name: Vault_30
+      spriteId: e0d260d0e2c640d4799d15d12bc82662
+    - tileId: 31
+      size:
+        x: 16
+        y: 16
+      name: Vault_31
+      spriteId: de1ed04995ffb934ea9d1f7ff64aed98
+    - tileId: 32
+      size:
+        x: 16
+        y: 16
+      name: Vault_32
+      spriteId: 6604e9e478448d54d885d88c84153de5
+    - tileId: 33
+      size:
+        x: 16
+        y: 16
+      name: Vault_33
+      spriteId: 6d84785fbe35d8140a9d7b620fccd724
+    - tileId: 34
+      size:
+        x: 16
+        y: 16
+      name: Vault_34
+      spriteId: 3b70b82ec197ee140b91ab70ccf8f5c9
+    - tileId: 35
+      size:
+        x: 16
+        y: 16
+      name: Vault_35
+      spriteId: c1f5ec443dd5b66488a0680ddca75fa0
+    - tileId: 36
+      size:
+        x: 16
+        y: 16
+      name: Vault_36
+      spriteId: f30918be0c2bb474c9ce1de56e1f020b
+    - tileId: 37
+      size:
+        x: 16
+        y: 16
+      name: Vault_37
+      spriteId: 65116170fcc54d2449884dbab2cfb015
+    - tileId: 38
+      size:
+        x: 16
+        y: 16
+      name: Vault_38
+      spriteId: 4ade8b0df1fe2844ab76b15cdbfaac3d
+    - tileId: 39
+      size:
+        x: 16
+        y: 16
+      name: Vault_39
+      spriteId: 9e5de4cd9ea6cd843b7e9bef6f0e48ec
+    - tileId: 40
+      size:
+        x: 16
+        y: 16
+      name: Vault_40
+      spriteId: 2bedc96e4fb1ac74a8ffc795167f07dd
+    - tileId: 41
+      size:
+        x: 16
+        y: 16
+      name: Vault_41
+      spriteId: aaf889a863349804287dcf04d47248b6
+    - tileId: 42
+      size:
+        x: 16
+        y: 16
+      name: Vault_42
+      spriteId: 65d2ecbf509908e49a83fadf231e323b
+    - tileId: 43
+      size:
+        x: 16
+        y: 16
+      name: Vault_43
+      spriteId: 055ef68439b867b48bd0fa208786d066
+    - tileId: 44
+      size:
+        x: 16
+        y: 16
+      name: Vault_44
+      spriteId: 715e9b70708a1f74cbf88c7da52f12b6
+    guid: -602179182
+  platformSettings: []
+  generatePhysicsShape: 0
+  secondarySpriteTextures: []
+  spritePackingTag: 
+  canvasSize: {x: 368, y: 240}
+  previousTextureSize: {x: 256, y: 256}

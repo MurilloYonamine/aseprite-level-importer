@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+<ui:VisualElement name="tree"/>
+<ui:Label name="no-results" class="secondary" text="No matching layers."/>
+</ui:UXML>

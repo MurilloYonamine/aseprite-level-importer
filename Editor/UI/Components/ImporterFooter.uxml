@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement class="footer">
+        <ui:VisualElement class="row status-line">
+            <ui:VisualElement name="dot"/>
+            <ui:Label name="status" class="grow truncate"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Button name="reload" text="Reload" tooltip="Reload the source and discard unsaved changes."/>
+            <ui:Button name="locate" text="Locate Prefab" tooltip="Highlight the generated prefab in the Project window."/>
+            <ui:VisualElement class="grow"/>
+            <ui:Button name="import" text="Import Level" tooltip="Save the settings and generate the visual prefab."/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

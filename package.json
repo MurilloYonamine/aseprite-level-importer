@@ -1,6 +1,6 @@
 {
   "name": "com.murilloyonamine.aseprite-level-importer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Aseprite Level Importer",
   "description": "Build visual tilemap and sprite prefabs from single-frame Aseprite levels.",
   "unity": "6000.3",
@@ -24,9 +24,9 @@
   },
   "samples": [
     {
-      "displayName": "Default Level Profile",
-      "description": "A reusable mapping for two tilemaps and two object groups.",
-      "path": "Samples~/Default Profile"
+      "displayName": "Crystal Vault",
+      "description": "Open Crystal Vault.unity to inspect a sample prefab, nested tilemaps and sprites using Kenney Tiny Dungeon (CC0).",
+      "path": "Samples~/Crystal Vault"
     }
   ]
 }

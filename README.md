@@ -4,29 +4,42 @@ Create visual Unity prefabs from static Aseprite levels. The official **2D Asepr
 provides the atlas, tiles and layer data. This Editor-only package builds separate
 tilemaps and pivot-aware sprites without changing the artist's import settings.
 
+![Crystal Vault rendered by the sample camera in Unity](Documentation~/images/crystal-vault.png)
+
+*Crystal Vault in Unity: three tilemaps and 24 sprite objects, including one hidden
+chest. Artwork: [Kenney Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) (CC0).*
+
 ## Install
 
 Use Unity **6000.3** and 2D Aseprite Importer **3.0.2**. In Package Manager,
 choose **Install package from Git URL** and paste:
 
 ```text
-https://github.com/MurilloYonamine/aseprite-level-importer.git#v0.1.0
+https://github.com/MurilloYonamine/aseprite-level-importer.git#v0.2.0
 ```
 
 For local installation, choose **Install package from disk** and select `package.json`.
 UPM resolves the dependencies. No custom render pipeline is required.
 
-## Try the sample
+## Try Crystal Vault
 
-1. In Package Manager, import **Default Level Profile** from Samples.
-2. Select `Blocks.ase` and open **Tools > Aseprite Level Importer**.
-3. In **Geral**, assign `Default Level Profile` and click **Aplicar**.
-4. Check the box sprite in **Layers e pivôs**, then click **Importar cenário**.
-5. Drag `Assets/Levels/Blocks_Visuals.prefab` into a scene.
+1. In **Window > Package Manager**, select **Aseprite Level Importer > Samples**
+   and click **Import** next to **Crystal Vault**.
+2. Under `Assets/Samples/Aseprite Level Importer/<version>/Crystal Vault/`, open
+   `Crystal Vault.unity`. Set the **Game** view to **16:9** to see the whole room.
+3. Select `Crystal Vault.aseprite` in the Project window and open
+   **Tools > Aseprite Level Importer**. The sample already has a linked prefab,
+   so you can inspect the result before importing anything again.
 
-The default layout expects `Grounds` and `Wall` tilemaps with embedded 32 × 32 tiles.
-Use `Props` and `Interactables` groups for independent images. Create other mappings
-with **Assets > Create > Aseprite > Level Import Profile**.
+| Browse the Aseprite hierarchy | Search for `Residents` and edit pivots |
+| --- | --- |
+| ![Nested groups, tilemaps and sprite previews](Documentation~/images/hierarchy.png) | ![Filtered sprites and their X and Y pivots](Documentation~/images/layers.png) |
+
+[Follow the illustrated walkthrough](Documentation~/index.md#crystal-vault-walkthrough)
+to inspect the source, edit a pivot and check the result in the scene.
+
+Layers and groups are discovered automatically. Profiles are optional. Create
+reusable rendering settings with **Assets > Create > Aseprite > Level Import Profile**.
 
 [User guide and tests](Documentation~/index.md) · [Changelog](CHANGELOG.md) ·
 [MIT](LICENSE.md) · [MurilloYonamine](https://github.com/MurilloYonamine/)

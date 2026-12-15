@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement name="general">
+        <ui:Label class="section" text="IMPORT SETTINGS"/>
+        <ui:VisualElement class="card">
+            <ui:VisualElement class="row">
+                <editor:ObjectField name="preset" label="Profile" class="grow" allow-scene-objects="false" tooltip="Create a profile via Assets > Create > Aseprite > Level Import Profile."/>
+                <ui:Button name="apply" text="Apply" tooltip="Copy the profile settings. Leave the field empty to restore project defaults."/>
+            </ui:VisualElement>
+            <ui:Label text="Output Folder" class="folder-label"/>
+            <ui:VisualElement class="row">
+                <ui:TextField name="folder" class="grow" tooltip="Choose a folder under Assets for the prefab and managed copy."/>
+                <ui:Button name="browse" text="…" tooltip="Choose an output folder"/>
+            </ui:VisualElement>
+            <ui:IntegerField name="ppu" label="Pixels Per Unit" tooltip="Match the Pixels Per Unit setting on the Pixel Perfect Camera. Default: 32."/>
+            <ui:Toggle name="automatic" label="Auto Reimport" tooltip="Update the prefab when Unity imports the source. Import the level to save this setting."/>
+            <ui:Toggle name="hidden" label="Include Hidden Layers"/>
+        </ui:VisualElement>
+        <ui:Label class="section" text="SOURCE FILE"/>
+        <ui:VisualElement class="card">
+            <ui:Label name="filename" class="strong truncate"/>
+            <ui:Label name="filepath" class="secondary wrap"/>
+            <ui:VisualElement class="row stats">
+                <ui:VisualElement class="metric canvas-metric">
+                    <ui:Label text="Canvas" class="secondary"/>
+                    <ui:Label name="size" class="strong"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="metric">
+                    <ui:Label text="Tilemaps" class="secondary"/>
+                    <ui:Label name="maps" class="strong"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="metric">
+                    <ui:Label text="Objects" class="secondary"/>
+                    <ui:Label name="objects" class="strong"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

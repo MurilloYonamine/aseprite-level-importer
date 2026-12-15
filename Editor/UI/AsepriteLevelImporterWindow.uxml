@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement name="tool" class="tool">
+        <ui:ScrollView name="scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement name="content">
+                <ui:VisualElement name="messages"/>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

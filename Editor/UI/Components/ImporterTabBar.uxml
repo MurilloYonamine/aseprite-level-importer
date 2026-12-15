@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement name="tabs" class="row">
+        <ui:Button name="general-tab" text="General" class="tab"/>
+        <ui:Button name="layers-tab" text="Layers and Pivots" class="tab"/>
+        <ui:Button name="render-tab" text="Rendering" class="tab"/>
+    </ui:VisualElement>
+</ui:UXML>

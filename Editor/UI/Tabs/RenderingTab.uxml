@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement name="render">
+        <ui:Label class="section" text="SORTING LAYERS"/>
+        <ui:VisualElement name="sorting" class="card"/>
+        <ui:Label class="section" text="MATERIALS"/>
+        <ui:VisualElement name="materials" class="card"/>
+        <ui:Label class="section" text="Y-SORTING"/>
+        <ui:VisualElement class="card">
+            <ui:Toggle name="shared" label="Use Order 0 for Objects" tooltip="Use the same sorting order as the character for Y-axis sorting."/>
+            <ui:HelpBox name="renderer-info" message-type="Info"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

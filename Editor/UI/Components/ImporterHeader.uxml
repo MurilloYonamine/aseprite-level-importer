@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement class="header">
+        <ui:VisualElement class="row heading">
+            <ui:Image name="tool-icon" class="tool-icon"/>
+            <ui:VisualElement class="grow">
+                <ui:Label text="Aseprite Level Importer" class="title"/>
+                <ui:Label text="2D Tilemaps and Sprites" class="secondary"/>
+            </ui:VisualElement>
+            <ui:Label name="file-state" class="badge"/>
+        </ui:VisualElement>
+        <editor:ObjectField name="source" label="Source" allow-scene-objects="false" tooltip="Select or drag the original .ase or .aseprite file from the Project window."/>
+    </ui:VisualElement>
+</ui:UXML>

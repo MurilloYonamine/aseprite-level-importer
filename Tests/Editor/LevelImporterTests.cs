@@ -22,6 +22,8 @@ namespace AsepriteLevelImporter.Editor.Tests
 {
     public class LevelImporterTests
     {
+        private const string TREE_PATH = "Outside/Plants/Tree";
+
         string folder, source;
         LevelImportProfile preset;
         LevelProfile profile;
@@ -31,19 +33,23 @@ namespace AsepriteLevelImporter.Editor.Tests
         {
             folder = "Assets/LevelTest_" + System.Guid.NewGuid().ToString("N");
             AssetDatabase.CreateFolder("Assets", Path.GetFileName(folder));
-            source = folder + "/Blocks.ase";
-            var package = PackageInfo.FindForAssembly(typeof(LevelImportProfile).Assembly);
-            var samples = Path.Combine(package.resolvedPath, "Samples~/Default Profile");
-            File.Copy(Path.Combine(samples, "Blocks.ase"), source);
-            File.Copy(Path.Combine(samples, "Default Level Profile.asset"), folder + "/Preset.asset");
-            AssetDatabase.ImportAsset(source, ImportAssetOptions.ForceSynchronousImport);
-            AssetDatabase.ImportAsset(folder + "/Preset.asset", ImportAssetOptions.ForceSynchronousImport);
-            preset = AssetDatabase.LoadAssetAtPath<LevelImportProfile>(folder + "/Preset.asset");
+            LoadFixture("Tests/Editor/Fixtures~/Blocks.ase");
+            preset = ScriptableObject.CreateInstance<LevelImportProfile>();
+            AssetDatabase.CreateAsset(preset, folder + "/Preset.asset");
             profile = preset.Apply(AssetDatabase.AssetPathToGUID(source));
         }
 
         [TearDown]
         public void TearDown() => AssetDatabase.DeleteAsset(folder);
+
+        [Test]
+        public void SourcePickerOnlyListsOriginalAsepriteFiles()
+        {
+            LevelProcessor.Import(source, folder, profile);
+            LoadFixture("Samples~/Crystal Vault/Crystal Vault.aseprite");
+            var paths = SourcePicker.Sources().Where(path => path.StartsWith(folder + "/"));
+            Assert.That(paths, Is.EquivalentTo(new[] { folder + "/Blocks.ase", source }));
+        }
 
         [Test]
         public void ReimportKeepsReferencesAndCompensatesPivot()
@@ -53,7 +59,7 @@ namespace AsepriteLevelImporter.Editor.Tests
             var prefab = LevelProcessor.Import(source, folder, profile);
             var path = LevelProcessor.Find(profile.sourceGuid);
             var prefabGuid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab));
-            var map = prefab.transform.Find("Grid/Grounds").GetComponent<Tilemap>();
+            var map = prefab.transform.Find("Grounds").GetComponent<Tilemap>();
             Assert.That(map.GetTile<Tile>(Vector3Int.zero).colliderType, Is.EqualTo(Tile.ColliderType.None));
             Assert.That(prefab.GetComponentInChildren<Grid>().cellSize.x, Is.EqualTo(2));
             var box = prefab.GetComponentInChildren<SpriteRenderer>();
@@ -76,7 +82,7 @@ namespace AsepriteLevelImporter.Editor.Tests
             LevelProcessor.Import(source, folder, profile);
             var path = LevelProcessor.Find(profile.sourceGuid);
             var previous = File.ReadAllBytes(path + ".meta");
-            preset.walls.layerName = "Missing";
+            preset.walls.layerName = preset.floor.layerName;
             var invalid = preset.Apply(profile.sourceGuid);
             Assert.Throws<InvalidDataException>(() => LevelProcessor.Import(source, folder, invalid));
             Assert.That(File.ReadAllBytes(path + ".meta"), Is.EqualTo(previous));
@@ -93,8 +99,108 @@ namespace AsepriteLevelImporter.Editor.Tests
             preset.walls.layerName = "Rock";
             preset.decorations.layerName = "Items";
             var prefab = LevelProcessor.Import(source, folder, preset.Apply(profile.sourceGuid));
-            Assert.That(prefab.transform.Find("Grid/Rock"), Is.Not.Null);
+            Assert.That(prefab.transform.Find("Rock"), Is.Not.Null);
             Assert.That(prefab.transform.Find("Items/Box"), Is.Not.Null);
+        }
+
+        [Test]
+        public void UnmatchedPresetNamesDoNotRestrictImportedLayers()
+        {
+            preset.walls.layerName = "Unused";
+            var prefab = LevelProcessor.Import(source, folder, preset.Apply(profile.sourceGuid));
+            Assert.That(prefab.transform.Find("Wall").GetComponent<Tilemap>(), Is.Not.Null);
+        }
+
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator AutomaticImportTracksChangesToOriginal()
+        {
+            profile.automatic = true;
+            var prefab = LevelProcessor.Import(source, folder, profile);
+            var path = AssetDatabase.GetAssetPath(prefab);
+            var encoding = System.Text.Encoding.GetEncoding(28591);
+            var text = encoding.GetString(File.ReadAllBytes(source)).Replace("Wall", "Rock");
+            File.WriteAllBytes(source, encoding.GetBytes(text));
+            AssetDatabase.ImportAsset(source, ImportAssetOptions.ForceSynchronousImport);
+            for (int frame = 0; frame < 60; frame++)
+            {
+                yield return null;
+                prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (prefab && prefab.transform.Find("Rock")) break;
+            }
+            Assert.That(prefab.transform.Find("Rock"), Is.Not.Null);
+            Assert.That(prefab.transform.Find("Wall"), Is.Null);
+        }
+
+        [Test]
+        public void CrystalVaultDiscoversNestedTilemapsAndHiddenSprites()
+        {
+            LoadFixture("Samples~/Crystal Vault/Crystal Vault.aseprite");
+            var prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(prefab.GetComponentsInChildren<Tilemap>(true).Length, Is.EqualTo(3));
+            var masonry = prefab.transform.Find("Citadel/Masonry");
+            Assert.That(masonry.GetComponent<Grid>().cellSize.x, Is.EqualTo(.5f));
+            Assert.That(masonry.Find("Ramparts").GetComponent<Tilemap>().GetUsedTilesCount(), Is.Positive);
+            Assert.That(prefab.transform.Find("Vault gate").GetComponent<SpriteRenderer>().sprite, Is.Not.Null);
+            Assert.That(prefab.GetComponentsInChildren<SpriteRenderer>(true).Length, Is.EqualTo(24));
+            Assert.That(prefab.transform.Find("Residents/Secret").gameObject.activeSelf, Is.False);
+            profile.excludeHidden = true;
+            prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(prefab.transform.Find("Residents/Secret"), Is.Null);
+        }
+
+        [TestCase("Nested.ase")]
+        [TestCase("Sprites.ase")]
+        public void RootImagesAndNestedGroupsRespectOverrides(string filename)
+        {
+            LoadFixture("Tests/Editor/Fixtures~/" + filename);
+            profile.excludeHidden = true;
+            var material = new Material(Shader.Find("Sprites/Default"));
+            AssetDatabase.CreateAsset(material, folder + "/Test.mat");
+            var rule = profile.Override("Outside");
+            rule.material = AssetDatabase.AssetPathToGUID(folder + "/Test.mat");
+            rule.overrideMaterial = true;
+            var prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(prefab.transform.Find("Cloud").GetComponent<SpriteRenderer>().sprite, Is.Not.Null);
+            Assert.That(prefab.transform.Find("Outside/Hidden"), Is.Null);
+            Assert.That(prefab.transform.Find(TREE_PATH).GetComponent<SpriteRenderer>().sharedMaterial, Is.EqualTo(material));
+            if (filename == "Nested.ase")
+                Assert.That(prefab.transform.Find("Outside/Plants").GetComponent<Grid>().cellSize, Is.EqualTo(new Vector3(.5f, .75f, 0)));
+            profile.Override(TREE_PATH).overrideMaterial = true;
+            prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(prefab.transform.Find(TREE_PATH).GetComponent<SpriteRenderer>().sharedMaterial, Is.Not.EqualTo(material));
+        }
+
+        void LoadFixture(string relativePath)
+        {
+            var package = PackageInfo.FindForAssembly(typeof(LevelImportProfile).Assembly);
+            source = folder + "/" + Path.GetFileName(relativePath);
+            File.Copy(Path.Combine(package.resolvedPath, relativePath), source);
+            AssetDatabase.ImportAsset(source, ImportAssetOptions.ForceSynchronousImport);
+            profile = new LevelProfile { sourceGuid = AssetDatabase.AssetPathToGUID(source) };
+        }
+
+        [Test]
+        public void ApplyingPresetKeepsPivotsAndReloadRestoresAcceptedValues()
+        {
+            var state = new ImporterState();
+            state.Select(profile.sourceGuid);
+            state.Profile.For("Props/Box").value = new Vector2(.25f, .75f);
+            preset.outputFolder = folder;
+            preset.automatic = true;
+            preset.pixelsPerUnit = 16;
+            state.Apply(preset);
+            Assert.That(state.Pending, Is.True);
+            Assert.That(state.Folder, Is.EqualTo(folder));
+            state.Import();
+            Assert.That(state.Pending, Is.False);
+            Assert.That(state.Profile.automatic, Is.True);
+            Assert.That(state.Profile.For("Props/Box").value, Is.EqualTo(new Vector2(.25f, .75f)));
+            state.Profile.ppu = 64;
+            state.MarkChanged();
+            state.Reload();
+            Assert.That(state.Profile.ppu, Is.EqualTo(16));
+            Assert.That(state.Pending, Is.False);
+            Assert.That(state.PrefabPath, Is.EqualTo(folder + "/Blocks_Visuals.prefab"));
         }
 
         [Test]
@@ -112,12 +218,16 @@ namespace AsepriteLevelImporter.Editor.Tests
                 window.Show();
                 var root = window.rootVisualElement;
                 if (root.Q("tool") == null) window.CreateGUI();
+                window.SelectTab(0);
                 root.Q<ObjectField>("source").value = AssetDatabase.LoadMainAssetAtPath(source);
+                Assert.That(root.Q<LayerRow>(), Is.Null);
+                Assert.That(root.Q<Toggle>("shared").enabledSelf, Is.EqualTo(LevelPrefabBuilder.UsesYAxis()));
+                Assert.That(root.Q("tool").ClassListContains("dark"), Is.EqualTo(EditorGUIUtility.isProSkin));
                 window.SelectTab(1);
                 preview = root.Query<Image>("preview").ToList().Select(i => i.image).OfType<Texture2D>()
                     .Single(t => t.hideFlags == HideFlags.HideAndDontSave && t.width == 12);
                 Assert.That(preview.filterMode, Is.EqualTo(FilterMode.Point));
-                var row = root.Query<TemplateContainer>().ToList().Single(r => r.Q<Label>("name")?.text == "Box");
+                var row = root.Query<LayerRow>().ToList().Single(r => r.Q<Label>("name")?.text == "Box");
                 var pivot = row.Q<FloatField>("x");
                 Assert.That(pivot.value, Is.EqualTo(.5f));
                 pivot.value = .25f;
@@ -126,6 +236,12 @@ namespace AsepriteLevelImporter.Editor.Tests
                 Assert.That(pivot.value, Is.EqualTo(.25f));
                 root.Q<ToolbarSearchField>("search").value = "Wall";
                 Assert.That(row.style.display.value, Is.EqualTo(DisplayStyle.None));
+                window.CreateGUI();
+                Assert.That(!preview, Is.True);
+                Assert.That(root.Query<ImporterHeader>().ToList().Count, Is.EqualTo(1));
+                Assert.That(root.Q<ObjectField>("source").value, Is.EqualTo(AssetDatabase.LoadMainAssetAtPath(source)));
+                preview = root.Query<Image>("preview").ToList().Select(i => i.image).OfType<Texture2D>()
+                    .Single(t => t.hideFlags == HideFlags.HideAndDontSave && t.width == 12);
             }
             finally
             {
