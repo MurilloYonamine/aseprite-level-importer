@@ -1,0 +1,11 @@
+{
+  "name": "AsepriteLevelImporter.Editor",
+  "rootNamespace": "AsepriteLevelImporter.Editor",
+  "includePlatforms": ["Editor"],
+  "references": [
+    "Unity.2D.Aseprite.Editor",
+    "Unity.2D.Aseprite.Common",
+    "Unity.2D.Sprite.Editor",
+    "Unity.Collections"
+  ]
+}

@@ -1,0 +1,174 @@
+/*
+ * LevelDocument.cs
+ * -------------------------------------------------------
+ * Author: MurilloYonamine
+ * Package date: December 15, 2026
+ *
+ * Description:
+ * Read and validate a single-frame document and restore its tile origin.
+ */
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Unity.Collections;
+using UnityEditor.U2D.Aseprite;
+using UnityEngine;
+
+namespace AsepriteLevelImporter.Editor
+{
+    [Serializable]
+    internal sealed class LevelProfile
+    {
+        [Serializable]
+        public class Pivot
+        {
+            public string path;
+            public Vector2 value = new(.5f, 0);
+        }
+
+        public string sourceGuid;
+        public int layoutVersion;
+        public bool automatic;
+        public int ppu = 32;
+        public string presetGuid;
+        public string[] categories = { "Grounds", "Wall", "Props", "Interactables" };
+        public string[] sorting = { "Default", "Default", "Default", "Default" };
+        public string[] materials = { "", "", "", "" };
+        public bool sharedObjectOrder;
+        public List<Pivot> pivots = new();
+
+        public Pivot For(string path)
+        {
+            var item = pivots.Find(p => p.path == path);
+            if (item != null) return item;
+            item = new Pivot { path = path };
+            pivots.Add(item);
+            return item;
+        }
+    }
+
+    internal sealed class LevelDocument
+    {
+        public readonly List<Layer> layers = new();
+        public readonly List<string> warnings = new();
+        public readonly List<string> errors = new();
+        public Vector2Int size;
+        public Vector3Int paletteOrigin;
+        bool hasTiles;
+
+        // GridPaletteUtility translates the first occupied column and topmost
+        // occupied row to (0,0), across ALL layers. Empty cel margins don't count.
+        // 3.0.2 exposes the decoded indices only as an internal CellChunk property.
+        static readonly PropertyInfo TileIndices = typeof(CellChunk).GetProperty("tileIndices",
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+        void IncludeTiles(CellChunk cell)
+        {
+            if (TileIndices?.GetValue(cell) is not NativeArray<uint> ids || !ids.IsCreated ||
+                ids.Length != cell.width * cell.height)
+                throw new InvalidDataException("Não foi possível ler os índices de tiles do pacote Aseprite.");
+            for (int i = 0; i < ids.Length; i++)
+            {
+                if (ids[i] == 0) continue;
+                int x = cell.posX / 32 + i % cell.width;
+                int y = -(cell.posY / 32 + i / cell.width);
+                if (!hasTiles || x < paletteOrigin.x) paletteOrigin.x = x;
+                if (!hasTiles || y > paletteOrigin.y) paletteOrigin.y = y;
+                hasTiles = true;
+            }
+        }
+
+        internal class Layer
+        {
+            public int index, category;
+            public string name, path, parent;
+            public LayerTypes type;
+            public float alpha;
+            public bool visible;
+            public RectInt rect;
+            public bool legacy => category >= 2 && type == LayerTypes.Tilemap;
+            public string spriteKey;
+        }
+
+        public static LevelDocument Read(string path, LevelProfile profile, string snapshot)
+        {
+            var categories = profile.categories;
+            var prefix = LevelSnapshot.IsLegacy(snapshot) ? ProjectDefaults.Current.legacySpritePrefix : "Sprite:";
+            using var file = AsepriteReader.ReadFile(path);
+            if (file == null || file.fileSize != new FileInfo(path).Length || file.noOfFrames != 1)
+                throw new InvalidDataException("Esperado um documento Aseprite íntegro de um frame.");
+            var doc = new LevelDocument { size = new Vector2Int(file.width, file.height) };
+            if (categories.Length != 4 || categories.Distinct().Count() != 4 ||
+                categories.Any(n => string.IsNullOrWhiteSpace(n) || n.Contains("/") || n == "Grid"))
+                doc.errors.Add("Use quatro nomes distintos, sem / e diferentes de Grid.");
+            // ASE header flags (offset 14, note 6). AsepriteReader doesn't expose
+            // them. Older writers store zero in unused group opacity fields.
+            using var header = new BinaryReader(File.OpenRead(path));
+            header.BaseStream.Position = 14;
+            var flags = header.ReadUInt32();
+            bool hasOpacity = (flags & 1) != 0;
+            bool hasGroupBlend = (flags & 2) != 0;
+            var chunks = file.frameData[0].chunks;
+            var cells = chunks.OfType<CellChunk>().ToDictionary(c => (int)c.layerIndex);
+            var sets = chunks.OfType<TilesetChunk>().ToDictionary(t => t.tileSetId);
+            var stack = new List<string>();
+            var paths = new HashSet<string>();
+            var names = new HashSet<string>();
+            foreach (var raw in chunks.OfType<LayerChunk>())
+            {
+                if (raw.childLevel > stack.Count) throw new InvalidDataException("Hierarquia inválida.");
+                stack.RemoveRange(raw.childLevel, stack.Count - raw.childLevel);
+                bool useBlend = raw.layerType != LayerTypes.Group || hasGroupBlend;
+                var layer = new Layer
+                {
+                    index = doc.layers.Count, type = raw.layerType, name = raw.name,
+                    parent = string.Join("/", stack), alpha = hasOpacity && useBlend ? raw.opacity / 255f : 1f,
+                    visible = (raw.flags & LayerFlags.Visible) != 0
+                };
+                stack.Add(raw.name);
+                layer.path = string.Join("/", stack);
+                layer.spriteKey = prefix + layer.path;
+                layer.category = Array.IndexOf(categories, stack[0]);
+                doc.layers.Add(layer);
+                if (string.IsNullOrWhiteSpace(raw.name) || raw.name.Contains("/") || !paths.Add(layer.path))
+                    doc.errors.Add("Nome inválido ou repetido: " + layer.path);
+                if (layer.category < 0 || (layer.category < 2 && layer.type != LayerTypes.Tilemap)
+                    || (stack.Count == 1 && layer.type == LayerTypes.Normal)
+                    || (stack.Count > 1 && layer.type == LayerTypes.Tilemap))
+                    doc.errors.Add("Layer fora da convenção: " + layer.path);
+                if (useBlend && raw.blendMode != BlendModes.Normal)
+                    doc.errors.Add(layer.path + ": use blend Normal.");
+                if (layer.type == LayerTypes.Group)
+                {
+                    if (layer.alpha < 1) doc.errors.Add(layer.path + ": use opacidade 100% no grupo.");
+                    continue;
+                }
+                stack.RemoveAt(stack.Count - 1);
+                if (layer.legacy)
+                    doc.warnings.Add(layer.name + " é Tilemap. Para objetos independentes use um grupo com layers normais.");
+                if (!cells.TryGetValue(layer.index, out var cell))
+                {
+                    if (layer.type == LayerTypes.Normal) doc.errors.Add(layer.path + ": layer sem imagem.");
+                    else doc.warnings.Add(layer.path + ": Tilemap vazio.");
+                    continue;
+                }
+                layer.alpha *= cell.opacity / 255f;
+                layer.rect = new RectInt(cell.posX, cell.posY, cell.width, cell.height);
+                if (layer.type == LayerTypes.Tilemap)
+                {
+                    doc.IncludeTiles(cell);
+                    if (!sets.TryGetValue(raw.tileSetIndex, out var set) || set.width != 32 || set.height != 32)
+                        doc.errors.Add(layer.name + ": esperado tileset incorporado 32 × 32.");
+                }
+                else if (!cell.image.IsCreated || !names.Add(layer.name))
+                    doc.errors.Add(layer.path + ": use imagem com nome único no documento.");
+            }
+            foreach (var name in categories.Take(2))
+                if (!paths.Contains(name)) doc.errors.Add("Falta o Tilemap " + name);
+            return doc;
+        }
+    }
+}
