@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — December 17, 2026
+
+- Add **Center Level at Origin** to General and import profiles. New imports without a preset center the full Aseprite canvas on the prefab root. Existing imports keep their placement until you opt in.
+- Document the importer API with XML comments and illustrate the Aseprite workflow with Crystal Vault screenshots.
+- Expand Edit Mode coverage to 13 tests, including centering for nested tilemaps and sprite-only levels.
+
 ## 0.2.0 — December 15, 2026
 
 - Discover tilemaps, image layers and nested groups automatically. Profiles are optional.
