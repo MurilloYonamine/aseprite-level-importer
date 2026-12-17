@@ -1,5 +1,7 @@
 # Level import guide
 
+[Prepare a file in Aseprite](#prepare-the-artwork) · [Try the Unity sample](#crystal-vault-walkthrough) · [Configure rendering](#profiles-and-overrides)
+
 ## Crystal Vault walkthrough
 
 Import **Crystal Vault** from the package's **Samples** tab in Package Manager.
@@ -59,26 +61,69 @@ Artwork: [Kenney Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) (CC0).
 
 ## Prepare the artwork
 
-Use one frame, Normal blending and embedded tilesets. All tilemaps must use
-the same tile dimensions because the official importer generates one palette
-grid. Rectangular tiles are supported. Tile dimensions are independent of pixels
-per unit. Tilemaps and images can appear at the root or inside nested groups.
-No names, profiles or tilemaps are required. New profiles start with these optional mappings:
+Open the sample's original `Crystal Vault.aseprite` in Aseprite. If the Timeline
+is hidden, choose **View > Timeline** or press **Tab**. Drag its top
+edge upward to see more layers. The column marked **1** is the room's only frame.
 
-```text
-Grounds             Tilemap
-Wall                Tilemap
-Props               Group
-  Interior          Group
-    Table           Image
-Interactables       Group
-  Door              Image
-```
+![Crystal Vault in Aseprite with the tileset on the left, the canvas in the center and the Timeline below](images/aseprite-workspace.png)
 
-Use unique image names, no `/`, and 100% group opacity. Each group becomes a
-GameObject, each image a SpriteRenderer and each tilemap a Tilemap with a Grid
-on its parent. Existing snapshots retain their generated Grid branch.
-By default hidden objects are included but disabled. Uncheck **Include Hidden Layers** to omit them and their descendants from the prefab.
+### 1. Set up one frame
+
+Keep the entire room in **frame 1**. Add layers for different parts of the room
+instead of adding frames. Use **Normal** blending and **100%** group opacity.
+Give every layer a name and avoid `/`, which the importer uses to separate
+levels of the hierarchy. Different projects can use different names.
+
+### 2. Build the floor and walls with tilemaps
+
+![Aseprite Timeline detail: Earth is selected below the expanded Masonry group](images/aseprite-tilemaps.png)
+
+Read the Timeline from **bottom to top**. The small grid icon identifies a
+tilemap. The folder icon identifies a group. Follow the indentation:
+
+| Aseprite path | What to draw | Result in Unity |
+| --- | --- | --- |
+| `Citadel/Earth` | Ground and floor tiles | A Tilemap under `Citadel` |
+| `Citadel/Masonry/Ramparts` | Walls and pillars above the floor | A Tilemap under `Masonry` |
+| `Citadel/Masonry/Fittings` | Fixtures that sit over the walls | A second Tilemap under `Masonry` |
+| `Vault gate` | One door on a normal image layer | A SpriteRenderer at the prefab root |
+
+Use **Layer > New > New Tilemap Layer** for each surface you want to control separately.
+Embed the tilesets in the document. Use the same tile width and height across
+all tilemaps because Unity builds one palette grid. Rectangular tiles work too.
+Crystal Vault uses 16 × 16 tiles on a 368 × 240 canvas (23 × 15 cells).
+At 16 pixels per unit in Unity, one tile spans one world unit.
+
+Each group becomes a GameObject. A group with direct tilemap children gets a
+Grid. Keep the same Sorting Layer in Unity to preserve the document's stacking
+order. The floor can extend under the walls: the upper tiles cover it.
+
+### 3. Put independent objects on separate image layers
+
+![The Residents group in Aseprite with a closed eye beside Secret and an open eye beside Explorer](images/aseprite-residents.png)
+
+Create a group such as `Residents` (**Alt+Shift+N**) and add one **normal image layer** (**Shift+N**) for each
+object that needs its own pivot. For example, draw `Slime A` and `Slime B` on
+separate layers. Drawing both on the same layer produces one SpriteRenderer
+with one pivot. Give image layers unique names across the whole document,
+even when they belong to different groups.
+
+The closed eye next to `Secret` hides the chest. With **Include Hidden Layers**
+enabled, Unity keeps it as an inactive child. Turn that option off to omit hidden
+layers and their descendants. [View the full Timeline](images/aseprite-timeline.png)
+to see how `Residents`, `Treasures` and `Citadel` fit together.
+
+### 4. Check the result in Unity
+
+Save the `.ase` or `.aseprite` file under `Assets`. Select it and open
+**Tools > Aseprite Level Importer**. In **Layers and Pivots**, search for a
+group and compare its children with the Aseprite Timeline. Click **Import Level**
+for a new file or **Reimport Level** for an existing one. Use **Locate Prefab**
+to find the result and drag it into a scene.
+
+For the unmodified Crystal Vault sample, expect **3 Tilemaps** and **24 sprite
+objects**, including the hidden chest. A sprite-only document also works.
+No profile or specific group names are required.
 
 ## Profiles and overrides
 

@@ -21,6 +21,20 @@ https://github.com/MurilloYonamine/aseprite-level-importer.git#v0.2.0
 For local installation, choose **Install package from disk** and select `package.json`.
 UPM resolves the dependencies. No custom render pipeline is required.
 
+## Organize your level in Aseprite
+
+Use **one frame**. Put repeating scenery on tilemap layers, give each independent
+object its own image layer, and use groups to build the Unity hierarchy.
+The names below come from Crystal Vault. You can use your own.
+
+| Scenery → Unity Tilemaps | Objects → Unity SpriteRenderers |
+| --- | --- |
+| ![Aseprite Timeline showing Earth, Ramparts and Fittings](Documentation~/images/aseprite-tilemaps.png) | ![Aseprite Timeline showing separate sprites in Residents](Documentation~/images/aseprite-residents.png) |
+| `Earth` sits below the walls. `Ramparts` and `Fittings` share the `Masonry` group. | `Explorer` has its own pivot. The closed eye beside `Secret` makes the chest start hidden. |
+
+[See the full Aseprite setup](Documentation~/index.md#prepare-the-artwork), including
+tile size, stacking order and how to check the imported prefab.
+
 ## Try Crystal Vault
 
 1. In **Window > Package Manager**, select **Aseprite Level Importer > Samples**
