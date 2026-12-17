@@ -11,6 +11,7 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Hosts the editor tools for configuring, importing and updating Aseprite level prefabs.</summary>
     public sealed class AsepriteLevelImporterWindow : EditorWindow
     {
         private const float COMPACT_WIDTH_THRESHOLD = 440f;
@@ -25,6 +26,7 @@ namespace AsepriteLevelImporter.Editor
         VisualElement messages;
         ScrollView scroll;
 
+        /// <summary>Opens or focuses the importer and selects the active Project asset if it is an original Aseprite file.</summary>
         [MenuItem("Tools/Aseprite Level Importer")]
         public static void Open()
         {
@@ -35,6 +37,7 @@ namespace AsepriteLevelImporter.Editor
             if (window.state.SourceGuid != guid) window.state.Select(guid);
         }
 
+        /// <summary>Rebuilds the UI Toolkit hierarchy and reconnects the window to its import state after a reload.</summary>
         public void CreateGUI()
         {
             OnDisable();

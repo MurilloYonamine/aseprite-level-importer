@@ -16,6 +16,7 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Builds the searchable layer hierarchy and owns the previews for the loaded document.</summary>
     internal sealed class LayerTreeView : VisualElement, IDisposable
     {
         readonly LayerPreviewGenerator previews = new();
@@ -24,8 +25,10 @@ namespace AsepriteLevelImporter.Editor
         readonly ToolbarSearchField search;
         readonly ImporterState state;
         string sourceGuid;
+        /// <summary>Forwards nonfatal thumbnail generation errors to the window.</summary>
         public event Action<string> Warning;
 
+        /// <summary>Connects the search field and preview generator without building layer rows yet.</summary>
         public LayerTreeView(ImporterState state, ToolbarSearchField search)
         {
             this.state = state;
@@ -36,6 +39,7 @@ namespace AsepriteLevelImporter.Editor
             previews.Warning += message => Warning?.Invoke(message);
         }
 
+        /// <summary>Clears rows and previews, preserving the search query for the same source.</summary>
         public void ResetTree()
         {
             this.Q("tree").Clear();
@@ -47,8 +51,10 @@ namespace AsepriteLevelImporter.Editor
             sourceGuid = state.SourceGuid;
         }
 
+        /// <summary>Releases the layer rows and their temporary previews.</summary>
         public void Dispose() => ResetTree();
 
+        /// <summary>Creates rows and thumbnails on first display and restores saved group expansion states.</summary>
         public void BuildTree()
         {
             if (rows.Count != 0 || state.Document == null) return;

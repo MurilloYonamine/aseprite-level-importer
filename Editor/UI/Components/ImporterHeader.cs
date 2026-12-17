@@ -11,11 +11,13 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Connects the source asset field to the importer's current selection.</summary>
     internal sealed class ImporterHeader : VisualElement
     {
         readonly ObjectField source;
         readonly Label badge;
 
+        /// <summary>Binds source selection to the shared window state.</summary>
         public ImporterHeader(ImporterState state)
         {
             ImporterView.Clone(this, "Components/ImporterHeader");
@@ -28,6 +30,7 @@ namespace AsepriteLevelImporter.Editor
             source.RegisterValueChangedCallback(e => state.Select(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(e.newValue))));
         }
 
+        /// <summary>Reflects the selected source without triggering another selection change.</summary>
         public void Refresh(ImporterState state)
         {
             source.SetValueWithoutNotify(AssetDatabase.LoadMainAssetAtPath(state.SourcePath));

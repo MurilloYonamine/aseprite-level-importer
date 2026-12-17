@@ -21,8 +21,10 @@ using UnityEngine.Tilemaps;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Builds tilemaps and sprite hierarchies in an isolated preview scene.</summary>
     internal static class LevelPrefabBuilder
     {
+        /// <summary>Checks whether the configured renderer uses a custom transparency sort axis with a positive Y component.</summary>
         internal static bool UsesYAxis()
         {
             var guid = ProjectDefaults.Current.rendererGuid;
@@ -56,6 +58,14 @@ namespace AsepriteLevelImporter.Editor
             return sortMode == (int)TransparencySortMode.CustomAxis && sortAxis?.y > 0;
         }
 
+        /// <summary>Builds a visuals prefab from the imported snapshot and applies placement once per root branch.</summary>
+        /// <param name="snapshot">Managed asset containing the palette and sprite subassets.</param>
+        /// <param name="path">Destination prefab asset path.</param>
+        /// <param name="profile">Scale, hierarchy, placement and rendering settings.</param>
+        /// <param name="doc">Validated source hierarchy and canvas geometry.</param>
+        /// <returns>The saved prefab asset.</returns>
+        /// <exception cref="InvalidDataException">A required tile, sprite or material is missing or incompatible.</exception>
+        /// <exception cref="IOException">Unity cannot save the prefab.</exception>
         public static GameObject Save(string snapshot, string path, LevelProfile profile, LevelDocument doc)
         {
             var palette = AssetDatabase.LoadAssetAtPath<GameObject>(snapshot);
@@ -143,6 +153,14 @@ namespace AsepriteLevelImporter.Editor
                     }
                 }
 
+                if (profile.centerLevelAtOrigin)
+                {
+                    // Shift each branch once, including hidden layers, relative to the full canvas.
+                    var offset = new Vector3(-doc.size.x * .5f, doc.size.y * .5f - doc.Top, 0) / profile.ppu;
+                    foreach (Transform child in root.transform)
+                        child.localPosition += offset;
+                }
+
                 var prefab = PrefabUtility.SaveAsPrefabAsset(root, path, out var ok);
                 if (!ok || !prefab) throw new IOException("Failed to save " + path);
 
@@ -158,6 +176,7 @@ namespace AsepriteLevelImporter.Editor
             return go;
         }
 
+        /// <summary>Copies one palette Z slice into a tilemap and restores whole-cell and subcell offsets.</summary>
         static TilemapRenderer Split(Tilemap source, GameObject go, LevelDocument.Layer layer, int ppu, LevelDocument doc)
         {
             var map = go.AddComponent<Tilemap>();

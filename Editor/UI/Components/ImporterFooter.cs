@@ -10,12 +10,14 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Displays import status and actions for the current level.</summary>
     internal sealed class ImporterFooter : VisualElement
     {
         readonly Button import, locate, reload;
         readonly Label status;
         readonly VisualElement dot;
 
+        /// <summary>Binds reload, import and prefab lookup actions to the window state.</summary>
         public ImporterFooter(ImporterState state)
         {
             ImporterView.Clone(this, "Components/ImporterFooter");
@@ -32,6 +34,7 @@ namespace AsepriteLevelImporter.Editor
             locate.clicked += () => EditorGUIUtility.PingObject(AssetDatabase.LoadMainAssetAtPath(state.PrefabPath));
         }
 
+        /// <summary>Updates available actions and status from the document's validation results.</summary>
         public void Refresh(ImporterState state)
         {
             bool errors = state.Document != null && state.Document.errors.Count > 0;
@@ -62,8 +65,10 @@ namespace AsepriteLevelImporter.Editor
             Message(message, errors);
         }
 
+        /// <summary>Indicates that the current settings still need to be imported.</summary>
         public void Pending() => Message("Unsaved changes. Import to save them.");
 
+        /// <summary>Updates the status text, tooltip and error or success indicator.</summary>
         public void Message(string text, bool error = false, bool success = false)
         {
             status.text = status.tooltip = text;

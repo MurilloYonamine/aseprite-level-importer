@@ -14,6 +14,7 @@
             <ui:IntegerField name="ppu" label="Pixels Per Unit" tooltip="Match the Pixels Per Unit setting on the Pixel Perfect Camera. Default: 32."/>
             <ui:Toggle name="automatic" label="Auto Reimport" tooltip="Update the prefab when Unity imports the source. Import the level to save this setting."/>
             <ui:Toggle name="hidden" label="Include Hidden Layers"/>
+            <ui:Toggle name="center" label="Center Level at Origin" tooltip="Align the center of the full Aseprite canvas with the prefab root."/>
         </ui:VisualElement>
         <ui:Label class="section" text="SOURCE FILE"/>
         <ui:VisualElement class="card">

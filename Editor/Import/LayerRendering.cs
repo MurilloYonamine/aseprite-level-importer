@@ -8,12 +8,14 @@ using System;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Overrides rendering settings for one document path and its descendants.</summary>
     [Serializable]
     internal sealed class LayerRendering
     {
         public string path;
         public string sorting;
         public string material;
+        /// <summary>When enabled, an empty material GUID explicitly clears the inherited material.</summary>
         public bool overrideMaterial;
     }
 }

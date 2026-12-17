@@ -121,6 +121,12 @@ group and compare its children with the Aseprite Timeline. Click **Import Level*
 for a new file or **Reimport Level** for an existing one. Use **Locate Prefab**
 to find the result and drag it into a scene.
 
+**General > Center Level at Origin** aligns the full canvas center with the
+prefab root, including transparent margins. Place the prefab at `(0, 0, 0)`
+for a camera looking straight ahead from `(0, 0, -10)`. New imports without
+a preset default to centered. Existing imports retain their placement until
+you enable the option and click **Reimport Level**.
+
 For the unmodified Crystal Vault sample, expect **3 Tilemaps** and **24 sprite
 objects**, including the hidden chest. A sprite-only document also works.
 No profile or specific group names are required.

@@ -132,6 +132,39 @@ namespace AsepriteLevelImporter.Editor.Tests
         }
 
         [Test]
+        public void NewSpriteOnlyLevelCentersFullCanvasAtCustomScale()
+        {
+            LoadFixture("Tests/Editor/Fixtures~/Sprites.ase");
+            profile = ProjectDefaults.Current.Create(profile.sourceGuid);
+            profile.ppu = 16;
+            var prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(prefab.transform.Find("Outside").localPosition, Is.EqualTo(new Vector3(-2, -1, 0)));
+            profile.centerLevelAtOrigin = false;
+            prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(prefab.transform.Find("Outside").localPosition, Is.EqualTo(Vector3.zero));
+        }
+
+        [Test]
+        public void CenteringShiftsNestedTilesAndRootSpritesOnce()
+        {
+            LoadFixture("Samples~/Crystal Vault/Crystal Vault.aseprite");
+            var prefab = LevelProcessor.Import(source, folder, profile);
+            var gate = prefab.transform.Find("Vault gate").position;
+            var tiles = prefab.transform.Find("Citadel/Masonry/Ramparts").position;
+            preset.centerLevelAtOrigin = true;
+            profile = preset.Apply(profile.sourceGuid);
+            prefab = LevelProcessor.Import(source, folder, profile);
+            profile = LevelSnapshot.Profile(AssetImporter.GetAtPath(LevelProcessor.Find(profile.sourceGuid)));
+            Assert.That(profile.centerLevelAtOrigin, Is.True);
+            prefab = LevelProcessor.Import(source, folder, profile);
+            // Crystal Vault: 368 x 240 pixels, first tile row starts 16 pixels above zero.
+            var offset = new Vector3(-184, 104, 0) / 32;
+            Assert.That(prefab.transform.position, Is.EqualTo(Vector3.zero));
+            Assert.That(prefab.transform.Find("Vault gate").position, Is.EqualTo(gate + offset));
+            Assert.That(prefab.transform.Find("Citadel/Masonry/Ramparts").position, Is.EqualTo(tiles + offset));
+        }
+
+        [Test]
         public void CrystalVaultDiscoversNestedTilemapsAndHiddenSprites()
         {
             LoadFixture("Samples~/Crystal Vault/Crystal Vault.aseprite");

@@ -19,13 +19,16 @@ using UnityEngine;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Stores the import settings, rendering overrides and sprite pivots for one source file.</summary>
     [Serializable]
     internal sealed class LevelProfile
     {
+        /// <summary>Identifies a sprite pivot by its full layer path.</summary>
         [Serializable]
         public class Pivot
         {
             public string path;
+            /// <summary>Normalized coordinates measured from the bottom left of the sprite.</summary>
             public Vector2 value = new(.5f, 0);
         }
 
@@ -39,10 +42,12 @@ namespace AsepriteLevelImporter.Editor
         public string[] materials = { "", "", "", "" };
         public bool sharedObjectOrder;
         public bool excludeHidden;
+        public bool centerLevelAtOrigin;
         public bool nativeHierarchy;
         public List<LayerRendering> overrides = new();
         public List<Pivot> pivots = new();
 
+        /// <summary>Gets or creates the editable rendering rule for an exact document path.</summary>
         public LayerRendering Override(string path)
         {
             var rule = overrides.Find(r => r.path == path);
@@ -56,6 +61,9 @@ namespace AsepriteLevelImporter.Editor
 
         // Older snapshots stored parallel arrays. Match those defaults by name,
         // then apply the most specific override for each property independently.
+        /// <summary>Resolves sorting and material independently, walking from the layer toward the root.</summary>
+        /// <param name="path">Slash-separated layer or group path.</param>
+        /// <returns>The Sorting Layer name and material GUID. An empty GUID selects the default material.</returns>
         public (string sorting, string material) Resolve(string path)
         {
             string sortingName = null, material = null;
@@ -79,6 +87,7 @@ namespace AsepriteLevelImporter.Editor
             return (sortingName ?? "Default", material ?? "");
         }
 
+        /// <summary>Gets the pivot for a layer path, creating a bottom-center pivot on first use.</summary>
         public Pivot For(string path)
         {
             var item = pivots.Find(p => p.path == path);
@@ -89,6 +98,7 @@ namespace AsepriteLevelImporter.Editor
         }
     }
 
+    /// <summary>Describes one Aseprite frame in source order, including groups and excluded layers.</summary>
     internal sealed class LevelDocument
     {
         public readonly List<Layer> layers = new();
@@ -96,7 +106,9 @@ namespace AsepriteLevelImporter.Editor
         public readonly List<string> errors = new();
         public Vector2Int size;
         public Vector2Int tileSize;
+        /// <summary>Y coordinate of the canvas top in pixels, relative to the first tile row or the sprite-only canvas bottom.</summary>
         public int Top => tileSize.y == 0 ? size.y : tileSize.y;
+        /// <summary>Cell offset that restores the margins removed by Unity's tile palette generation.</summary>
         public Vector3Int paletteOrigin;
         bool hasTiles;
 
@@ -105,6 +117,7 @@ namespace AsepriteLevelImporter.Editor
         // 3.0.2 exposes the decoded indices only as an internal CellChunk property.
         static readonly PropertyInfo TileIndices = typeof(CellChunk).GetProperty("tileIndices", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
+        /// <summary>Tracks occupied cells to recover the palette origin without counting empty cel margins.</summary>
         void IncludeTiles(CellChunk cell)
         {
             if (TileIndices?.GetValue(cell) is not NativeArray<uint> ids || !ids.IsCreated || ids.Length != cell.width * cell.height)
@@ -126,6 +139,7 @@ namespace AsepriteLevelImporter.Editor
             }
         }
 
+        /// <summary>Describes a source layer, its hierarchy path and the cel used to build its visual.</summary>
         internal class Layer
         {
             public int index;
@@ -134,10 +148,17 @@ namespace AsepriteLevelImporter.Editor
             public float alpha;
             public bool visible;
             public RectInt rect;
+            /// <summary>Indicates that the layer should be omitted rather than imported in a hidden state.</summary>
             public bool excluded;
             public string spriteKey;
         }
 
+        /// <summary>Reads the hierarchy and validates it against the requested import settings.</summary>
+        /// <param name="path">Path to the single-frame Aseprite file.</param>
+        /// <param name="profile">Settings used to validate mappings and filter hidden layers.</param>
+        /// <param name="snapshot">Existing managed copy path, or null for a first import.</param>
+        /// <returns>The document with warnings and validation errors for the importer to display.</returns>
+        /// <exception cref="InvalidDataException">The frame count, file length or layer hierarchy is invalid.</exception>
         public static LevelDocument Read(string path, LevelProfile profile, string snapshot)
         {
             var categories = profile.categories;

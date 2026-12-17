@@ -15,6 +15,7 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Lists original Aseprite files in a searchable dropdown, excluding generated snapshots.</summary>
     internal sealed class SourcePicker : AdvancedDropdown
     {
         readonly ObjectField field;
@@ -25,6 +26,7 @@ namespace AsepriteLevelImporter.Editor
             minimumSize = new Vector2(360, 260);
         }
 
+        /// <summary>Routes selector clicks and keyboard activation on the source field to the filtered dropdown.</summary>
         public static void Attach(ObjectField field)
         {
             var selector = field.Q(className: ObjectField.selectorUssClassName);
@@ -48,6 +50,7 @@ namespace AsepriteLevelImporter.Editor
             }, TrickleDown.TrickleDown);
         }
 
+        /// <summary>Returns eligible source file paths in case-insensitive alphabetical order.</summary>
         internal static IEnumerable<string> Sources()
         {
             return AssetDatabase.GetAllAssetPaths()

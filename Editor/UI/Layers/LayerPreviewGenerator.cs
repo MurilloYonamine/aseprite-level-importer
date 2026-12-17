@@ -16,11 +16,15 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Owns temporary point-filtered thumbnails generated from Aseprite cel pixels.</summary>
     internal sealed class LayerPreviewGenerator : IDisposable
     {
         readonly List<Texture2D> previews = new();
+        /// <summary>Reports preview generation problems without preventing level configuration.</summary>
         public event Action<string> Warning;
 
+        /// <summary>Reads image cels on demand and attaches thumbnails to the corresponding rows.</summary>
+        /// <remarks>The generator owns the textures until disposal. No texture assets are written to disk.</remarks>
         public void Generate(string path, LevelDocument document, Dictionary<LevelDocument.Layer, VisualElement> rows)
         {
             if (!rows.Keys.Any(l => l.type == LayerTypes.Normal)) return;
@@ -73,6 +77,7 @@ namespace AsepriteLevelImporter.Editor
             }
         }
 
+        /// <summary>Destroys all temporary textures created by this generator.</summary>
         public void Dispose()
         {
             foreach (var texture in previews)

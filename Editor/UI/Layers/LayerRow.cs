@@ -16,10 +16,13 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Displays one layer and binds sprite pivot controls to the editable profile.</summary>
     internal sealed class LayerRow : VisualElement
     {
+        /// <summary>Raised after a pivot edit updates the profile.</summary>
         public event Action PivotChanged;
 
+        /// <summary>Creates a row from the shared template for a tilemap or image layer.</summary>
         public LayerRow(VisualTreeAsset template, LevelDocument.Layer layer, LevelProfile profile, string label)
         {
             template.CloneTree(this);

@@ -16,12 +16,14 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Displays source information and edits output, scale and import behavior.</summary>
     internal sealed class GeneralTab : VisualElement
     {
         readonly ImporterState state;
         readonly TextField folder;
         readonly ObjectField preset;
 
+        /// <summary>Binds the general settings controls to the current window state.</summary>
         public GeneralTab(ImporterState state)
         {
             this.state = state;
@@ -39,8 +41,10 @@ namespace AsepriteLevelImporter.Editor
             this.Q<IntegerField>("ppu").RegisterValueChangedCallback(e => { state.Profile.ppu = e.newValue; state.MarkChanged(); });
             this.Q<Toggle>("automatic").RegisterValueChangedCallback(e => { state.Profile.automatic = e.newValue; state.MarkChanged(); });
             this.Q<Toggle>("hidden").RegisterValueChangedCallback(e => { state.Profile.excludeHidden = !e.newValue; state.MarkChanged(); });
+            this.Q<Toggle>("center").RegisterValueChangedCallback(e => { state.Profile.centerLevelAtOrigin = e.newValue; state.MarkChanged(); });
         }
 
+        /// <summary>Displays loaded settings and locks the output directory for registered snapshots.</summary>
         public void Refresh()
         {
             var path = state.SourcePath;
@@ -73,6 +77,7 @@ namespace AsepriteLevelImporter.Editor
             this.Q<IntegerField>("ppu").SetValueWithoutNotify(profile.ppu);
             this.Q<Toggle>("automatic").SetValueWithoutNotify(profile.automatic);
             this.Q<Toggle>("hidden").SetValueWithoutNotify(!profile.excludeHidden);
+            this.Q<Toggle>("center").SetValueWithoutNotify(profile.centerLevelAtOrigin);
             this.Q<Label>("filename").text = Path.GetFileName(path);
             this.Q<Label>("filepath").text = Path.GetDirectoryName(path).Replace('\\', '/');
             this.Q<Label>("size").text = $"{document.size.x} × {document.size.y} px";

@@ -16,11 +16,13 @@ using UnityEngine.UIElements;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Edits inherited rendering settings and per-path overrides.</summary>
     internal sealed class RenderingTab : VisualElement
     {
         readonly ImporterState state;
         LevelProfile profile => state.Profile;
 
+        /// <summary>Connects rendering controls to the editable level settings.</summary>
         public RenderingTab(ImporterState state)
         {
             this.state = state;
@@ -28,6 +30,7 @@ namespace AsepriteLevelImporter.Editor
             this.Q<Toggle>("shared").RegisterValueChangedCallback(e => { profile.sharedObjectOrder = e.newValue; state.MarkChanged(); });
         }
 
+        /// <summary>Rebuilds rendering controls for the current document hierarchy.</summary>
         public void Refresh()
         {
             var choices = SortingLayer.layers.Select(s => s.name).ToList();

@@ -21,13 +21,17 @@ using Object = UnityEngine.Object;
 namespace AsepriteLevelImporter.Editor
 {
     // Only the managed copy has this marker. The artist's importer stays untouched.
+    /// <summary>Configures managed Aseprite copies and generates stable sprite subassets for prefab references.</summary>
     internal sealed class LevelSnapshot : AssetPostprocessor
     {
         private const string MARKER = "AsepriteLevel.v1:";
         private const string SUFFIX = ".AsepriteLevel.ase";
         static ProjectDefaults Defaults => ProjectDefaults.Current;
+        /// <summary>Prefix identifying serialized level settings in importer user data.</summary>
         public static string Marker => MARKER;
+        /// <summary>Filename suffix reserved for new managed copies.</summary>
         public static string Suffix => SUFFIX;
+        /// <summary>Checks for the legacy snapshot suffix configured by the current project.</summary>
         public static bool IsLegacy(string path)
         {
             bool hasLegacySuffix = !string.IsNullOrEmpty(Defaults.legacySuffix);
@@ -44,23 +48,28 @@ namespace AsepriteLevelImporter.Editor
             }
         }
 
+        /// <summary>Recognizes managed copies by their current or legacy filename suffix.</summary>
         public static bool IsSnapshot(string path)
         {
             return path.EndsWith(SUFFIX) || IsLegacy(path);
         }
 
+        /// <summary>Reads settings from a managed importer, returning null for missing or unrecognized importers.</summary>
         public static LevelProfile Profile(AssetImporter importer)
         {
             if (!importer) return null;
             return Decode(importer.userData);
         }
 
+        /// <summary>Restores current or legacy snapshot settings while preserving placement for older layouts.</summary>
         internal static LevelProfile Decode(string data)
         {
             if (string.IsNullOrEmpty(data)) return null;
             var marker = data.StartsWith(MARKER) ? MARKER : Defaults.legacyMarker;
             if (string.IsNullOrEmpty(marker) || !data.StartsWith(marker)) return null;
             var profile = marker == MARKER ? new LevelProfile() : Defaults.Create("");
+            // Snapshots saved before canvas centering must keep their original placement.
+            profile.centerLevelAtOrigin = false;
             JsonUtility.FromJsonOverwrite(data.Substring(marker.Length), profile);
             return profile;
         }
@@ -82,6 +91,7 @@ namespace AsepriteLevelImporter.Editor
             importer.OnPostAsepriteImport += Finish;
         }
 
+        /// <summary>Processes the imported palette and sprite subassets using the snapshot's saved settings.</summary>
         static void Finish(AsepriteImporter.ImportEventArgs args)
         {
             var profile = Profile(args.importer);
@@ -111,6 +121,7 @@ namespace AsepriteLevelImporter.Editor
 
         // Aseprite clips to the canvas; Unity's palette always draws complete tiles.
         // Only partially visible edge tiles need a second rect on the same atlas.
+        /// <summary>Clips edge tiles to the canvas so that Unity does not draw pixels outside the Aseprite document.</summary>
         static void ClipEdges(AsepriteImporter.ImportEventArgs args, LevelDocument doc, Tilemap map, string guid)
         {
             var variants = new Dictionary<string, Tile>();

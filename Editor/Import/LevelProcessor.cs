@@ -17,13 +17,16 @@ using UnityEngine;
 
 namespace AsepriteLevelImporter.Editor
 {
+    /// <summary>Coordinates validation, snapshot updates and prefab generation for a source asset.</summary>
     internal static class LevelProcessor
     {
         private const int LAYOUT_VERSION = 2;
         private const string OWNER_PREFIX = "AsepriteLevel.Visuals:";
         static bool busy;
 
+        /// <summary>Generated layout revision used to detect snapshots that need rebuilding.</summary>
         public static int LayoutVersion => LAYOUT_VERSION;
+        /// <summary>Checks whether an Assets path has an original Aseprite extension and no managed suffix.</summary>
         public static bool IsSource(string path)
         {
             var isInAssets = path.StartsWith("Assets/");
@@ -34,17 +37,22 @@ namespace AsepriteLevelImporter.Editor
             return isInAssets && !isSnapshot && (isAse || isAseprite);
         }
 
+        /// <summary>Enumerates managed copy paths under Assets, including legacy naming conventions.</summary>
         public static IEnumerable<string> Snapshots()
         {
             return AssetDatabase.GetAllAssetPaths().Where(p => p.StartsWith("Assets/") && LevelSnapshot.IsSnapshot(p));
         }
 
+        /// <summary>Looks up the managed copy associated with an original asset GUID.</summary>
+        /// <returns>The snapshot path, or null if the source has not been imported.</returns>
+        /// <exception cref="InvalidOperationException">Multiple snapshots reference the same source.</exception>
         public static string Find(string guid)
         {
             var matches = Snapshots().Where(p => LevelSnapshot.Profile(AssetImporter.GetAtPath(p))?.sourceGuid == guid);
             return matches.SingleOrDefault();
         }
 
+        /// <summary>Derives the sibling visuals prefab path from a current or legacy snapshot path.</summary>
         public static string PrefabPath(string snapshot)
         {
             var suffixLength = LevelSnapshot.Suffix.Length;
@@ -55,6 +63,14 @@ namespace AsepriteLevelImporter.Editor
             return snapshot[..^suffixLength] + "_Visuals.prefab";
         }
 
+        /// <summary>Validates the level and creates or updates its managed copy and visuals prefab.</summary>
+        /// <param name="source">Original .ase or .aseprite asset path under Assets.</param>
+        /// <param name="folder">Destination for a first import. Existing outputs keep their registered location.</param>
+        /// <param name="profile">Settings associated with the original source GUID.</param>
+        /// <returns>The saved prefab asset, ready to instantiate.</returns>
+        /// <exception cref="InvalidOperationException">Another import is active or the editor is entering or running Play Mode.</exception>
+        /// <exception cref="InvalidDataException">The source, configuration or document fails validation.</exception>
+        /// <exception cref="IOException">An output path conflicts with an unmanaged asset or a write fails.</exception>
         public static GameObject Import(string source, string folder, LevelProfile profile)
         {
             if (busy || EditorApplication.isPlayingOrWillChangePlaymode)
@@ -192,6 +208,7 @@ namespace AsepriteLevelImporter.Editor
         }
     }
 
+    /// <summary>Queues automatic rebuilds after source changes and resumes pending work after a domain reload.</summary>
     internal sealed class LevelReimport : AssetPostprocessor
     {
         private const string QUEUE_KEY = "AsepriteLevelImporter.Pending";
