@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Edit **Order in Layer** for sprites, tilemaps and groups in Rendering. Reset individual overrides to inherit a parent order or follow the Aseprite stack.
+
 ## 0.3.0 — December 17, 2026
 
 - Add **Center Level at Origin** to General and import profiles. New imports without a preset center the full Aseprite canvas on the prefab root. Existing imports keep their placement until you opt in.

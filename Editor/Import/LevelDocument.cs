@@ -61,16 +61,18 @@ namespace AsepriteLevelImporter.Editor
 
         // Older snapshots stored parallel arrays. Match those defaults by name,
         // then apply the most specific override for each property independently.
-        /// <summary>Resolves sorting and material independently, walking from the layer toward the root.</summary>
+        /// <summary>Resolves each rendering property independently, walking from the layer toward the root.</summary>
         /// <param name="path">Slash-separated layer or group path.</param>
-        /// <returns>The Sorting Layer name and material GUID. An empty GUID selects the default material.</returns>
-        public (string sorting, string material) Resolve(string path)
+        /// <returns>The Sorting Layer, material GUID and optional explicit order.</returns>
+        public (string sorting, string material, int? order) Resolve(string path)
         {
             string sortingName = null, material = null;
+            int? order = null;
             while (!string.IsNullOrEmpty(path))
             {
                 var rule = overrides.Find(r => r.path == path);
                 if (!string.IsNullOrEmpty(rule?.sorting)) sortingName ??= rule.sorting;
+                if (rule?.overrideOrder == true) order ??= Mathf.Clamp(rule.order, short.MinValue, short.MaxValue);
                 if (rule?.overrideMaterial == true) material ??= rule.material ?? "";
                
                 int index = Array.IndexOf(categories, path);
@@ -84,7 +86,15 @@ namespace AsepriteLevelImporter.Editor
                 if (slash < 0) break;
                 path = path.Substring(0, slash);
             }
-            return (sortingName ?? "Default", material ?? "");
+            return (sortingName ?? "Default", material ?? "", order);
+        }
+
+        /// <summary>Uses document order unless an object shares order zero for Y sorting.</summary>
+        public int AutomaticOrder(LevelDocument.Layer layer, bool sharedOrder)
+        {
+            bool legacyObject = !nativeHierarchy && layer.parent == "" &&
+                                categories.Skip(2).Take(2).Contains(layer.name);
+            return sharedOrder && (layer.type == LayerTypes.Normal || legacyObject) ? 0 : layer.index;
         }
 
         /// <summary>Gets the pivot for a layer path, creating a bottom-center pivot on first use.</summary>

@@ -146,11 +146,26 @@ Applying a profile copies its values; editing the asset later requires applying
 it again. Pivot overrides belong to the source and are kept by full layer path.
 **Reload** discards pending edits. **Import Level** saves the effective settings.
 
-Use **Rendering** to override Sorting Layers and materials by path.
+Use **Rendering** to override Sorting Layer, Order in Layer and material by path.
 Children inherit settings from their parent unless a more specific mapping or
 override exists. Use the reset button beside a field to remove its override.
-Sorting Layer takes precedence over document order. For exact stacking, use the
-same Sorting Layer and disable shared order. To share order zero with characters,
+
+**Order in Layer** defaults to **Auto**. Stack layers in Aseprite with the
+foreground above the background. No special names or numbers are required.
+On reimport, automatic orders follow the stack from bottom to top, starting
+at zero. Groups also count toward the index, so gaps are normal. Unity sorts
+by Sorting Layer first, then draws higher orders in front.
+
+- Enter a number from `-32768` to `32767`, or click **Auto** to pin the current value.
+- **Set group order** assigns the same number to all descendants without their
+  own override. They no longer follow the stack relative to each other.
+- Click **Inherited** to pin a child's current value. **↺** restores the closest
+  parent override or automatic order. Overrides persist by path, so review
+  them after renaming or moving layers.
+
+For exact stacking, use the same Sorting Layer, reset overrides and disable
+**Use Order 0 for Objects**. This option affects automatic object orders only.
+To share order zero with characters,
 configure positive Y custom-axis sorting on the default renderer or built-in
 graphics settings. The importer does not change global graphics settings.
 

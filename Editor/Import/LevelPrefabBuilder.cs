@@ -138,7 +138,7 @@ namespace AsepriteLevelImporter.Editor
                         renderer.sharedMaterial = material;
                     }
                     renderer.sortingLayerName = settings.sorting;
-                    renderer.sortingOrder = sharedOrder && (layer.type == LayerTypes.Normal || oldContainer) ? 0 : layer.index;
+                    renderer.sortingOrder = settings.order ?? profile.AutomaticOrder(layer, sharedOrder);
                 }
                 if (source)
                 {

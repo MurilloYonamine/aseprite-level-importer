@@ -52,6 +52,34 @@ namespace AsepriteLevelImporter.Editor.Tests
         }
 
         [Test]
+        public void OrderOverridesSurviveReloadAndResetToGroupThenDocument()
+        {
+            var prefab = LevelProcessor.Import(source, folder, profile);
+            int BoxOrder() => prefab.transform.Find("Props/Box").GetComponent<SpriteRenderer>().sortingOrder;
+            int automatic = BoxOrder();
+            Assert.That(automatic, Is.GreaterThan(0));
+            var group = profile.Override("Props");
+            group.overrideOrder = true;
+            group.order = -12;
+            var box = profile.Override("Props/Box");
+            box.overrideOrder = true;
+            box.order = 0;
+            var ground = profile.Override("Grounds");
+            ground.overrideOrder = true;
+            ground.order = -25;
+            prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(BoxOrder(), Is.Zero);
+            profile = LevelSnapshot.Profile(AssetImporter.GetAtPath(LevelProcessor.Find(profile.sourceGuid)));
+            profile.Override("Props/Box").overrideOrder = false;
+            prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(BoxOrder(), Is.EqualTo(-12));
+            Assert.That(prefab.transform.Find("Grounds").GetComponent<TilemapRenderer>().sortingOrder, Is.EqualTo(-25));
+            profile.Override("Props").overrideOrder = false;
+            prefab = LevelProcessor.Import(source, folder, profile);
+            Assert.That(BoxOrder(), Is.EqualTo(automatic));
+        }
+
+        [Test]
         public void ReimportKeepsReferencesAndCompensatesPivot()
         {
             var original = File.ReadAllBytes(source + ".meta");
@@ -269,6 +297,15 @@ namespace AsepriteLevelImporter.Editor.Tests
                 Assert.That(pivot.value, Is.EqualTo(.25f));
                 root.Q<ToolbarSearchField>("search").value = "Wall";
                 Assert.That(row.style.display.value, Is.EqualTo(DisplayStyle.None));
+                window.SelectTab(2);
+                var orders = root.Q("orders");
+                IntegerField Order(string path) => orders.Children().Single(r => r.Q<Label>().text == path).Q<IntegerField>();
+                Order("Props").value = -8;
+                Assert.That(Order("Props/Box").value, Is.EqualTo(-8));
+                Order("Props/Box").value = 10;
+                Order("Props").value = -5;
+                Assert.That(Order("Props/Box").value, Is.EqualTo(10));
+                window.SelectTab(1);
                 window.CreateGUI();
                 Assert.That(!preview, Is.True);
                 Assert.That(root.Query<ImporterHeader>().ToList().Count, Is.EqualTo(1));

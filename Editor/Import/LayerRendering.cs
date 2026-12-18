@@ -14,6 +14,8 @@ namespace AsepriteLevelImporter.Editor
     {
         public string path;
         public string sorting;
+        public bool overrideOrder;
+        public int order;
         public string material;
         /// <summary>When enabled, an empty material GUID explicitly clears the inherited material.</summary>
         public bool overrideMaterial;

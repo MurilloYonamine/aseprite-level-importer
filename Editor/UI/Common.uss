@@ -73,6 +73,8 @@
 .card { padding: 7px 8px; }
 .card .unity-base-field { min-height: 21px; margin-top: 3px; margin-bottom: 3px; }
 .card .unity-base-field__label { min-width: 160px; }
+#orders .unity-base-field { width: 76px; }
+#orders #pin { min-width: 74px; }
 .folder-label { margin-left: 3px; }
 #folder { margin-right: 3px; }
 #browse { width: 27px; height: 21px; }
