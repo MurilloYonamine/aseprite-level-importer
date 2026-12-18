@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — December 18, 2026
 
 - Edit **Order in Layer** for sprites, tilemaps and groups in Rendering. Reset individual overrides to inherit a parent order or follow the Aseprite stack.
 

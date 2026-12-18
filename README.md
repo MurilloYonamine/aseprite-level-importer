@@ -15,7 +15,7 @@ Use Unity **6000.3** and 2D Aseprite Importer **3.0.2**. In Package Manager,
 choose **Install package from Git URL** and paste:
 
 ```text
-https://github.com/MurilloYonamine/aseprite-level-importer.git#v0.3.0
+https://github.com/MurilloYonamine/aseprite-level-importer.git#v0.4.0
 ```
 
 For local installation, choose **Install package from disk** and select `package.json`.
